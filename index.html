@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Trufa — Veterinaria y peluquería canina</title>
+<meta name="claude:search" content="Prototipo para veterinaria y peluquería canina. La portada muestra una perrita de foto real que parpadea, sigue el cursor, ladea la cabeza y saca la lengua. Incluye reserva de baño y corte, comparador antes y después, carnet de vacunas, tablero del equipo y agente de WhatsApp de demostración.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Familjen+Grotesk:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="int" id="int" role="dialog" aria-label="Entrada de Trufa">
+  <div class="f f1"></div><div class="f f2"></div>
+  <p><i>Así llega.</i></p><p><i>Así sale.</i></p>
+  <button class="sk" id="sk" type="button">Saltar</button>
+</div>
+
+<div id="todo">
+<header class="w top">
+  <button class="logo" type="button" data-v="inicio" aria-label="Trufa, ir al inicio"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 1.500c5.800 0 11 2 11 6.200 0 3.900-5 8.800-11 8.800S3 11.600 3 7.700C3 3.500 8.200 1.500 14 1.500z"/><path d="M14 16v2.500M14 18.500c-1.300 4-6.500 5.300-10 2.200M14 18.500c1.300 4 6.500 5.300 10 2.200" fill="none" stroke="#3D1220" stroke-width="2" stroke-linecap="round"/><path d="M8.300 5.600c1.300-.9 3-1.200 4.500-1.100" fill="none" stroke="#EA93B2" stroke-width="1.800" stroke-linecap="round"/></svg>Trufa</button>
+  <nav class="tabs" aria-label="Secciones"><button type="button" data-v="inicio" aria-current="page">Inicio</button><button type="button" data-v="pelu">Peluquería</button><button type="button" data-v="carnet">Carnet</button><button type="button" data-v="equipo">Equipo</button></nav>
+</header>
+
+<main class="w">
+<section class="view on" id="inicio">
+  <div class="por" id="por">
+    <i class="ma b"></i><i class="ma a"></i><svg class="pz-h" style="left:44%;top:24%;--g:62deg;animation-delay:1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500c-3 0-6 3.200-6 6 0 1.900 1.300 3 3 3 1.200 0 1.900-.6 3-.6s1.800.6 3 .6c1.700 0 3-1.100 3-3 0-2.800-3-6-6-6z"/><ellipse cx="4.200" cy="11" rx="2" ry="2.700"/><ellipse cx="8.800" cy="6.200" rx="2.100" ry="3"/><ellipse cx="15.200" cy="6.200" rx="2.100" ry="3"/><ellipse cx="19.800" cy="11" rx="2" ry="2.700"/></svg><svg class="pz-h" style="left:48%;top:17%;--g:74deg;animation-delay:1.400s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500c-3 0-6 3.200-6 6 0 1.900 1.300 3 3 3 1.200 0 1.900-.6 3-.6s1.800.6 3 .6c1.700 0 3-1.100 3-3 0-2.800-3-6-6-6z"/><ellipse cx="4.200" cy="11" rx="2" ry="2.700"/><ellipse cx="8.800" cy="6.200" rx="2.100" ry="3"/><ellipse cx="15.200" cy="6.200" rx="2.100" ry="3"/><ellipse cx="19.800" cy="11" rx="2" ry="2.700"/></svg><svg class="pz-h" style="left:52%;top:21%;--g:66deg;animation-delay:1.800s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500c-3 0-6 3.200-6 6 0 1.900 1.300 3 3 3 1.200 0 1.900-.6 3-.6s1.800.6 3 .6c1.700 0 3-1.100 3-3 0-2.800-3-6-6-6z"/><ellipse cx="4.200" cy="11" rx="2" ry="2.700"/><ellipse cx="8.800" cy="6.200" rx="2.100" ry="3"/><ellipse cx="15.200" cy="6.200" rx="2.100" ry="3"/><ellipse cx="19.800" cy="11" rx="2" ry="2.700"/></svg><svg class="pz-h" style="left:56%;top:13%;--g:80deg;animation-delay:2.200s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.500c-3 0-6 3.200-6 6 0 1.900 1.300 3 3 3 1.200 0 1.900-.6 3-.6s1.800.6 3 .6c1.700 0 3-1.100 3-3 0-2.800-3-6-6-6z"/><ellipse cx="4.200" cy="11" rx="2" ry="2.700"/><ellipse cx="8.800" cy="6.200" rx="2.100" ry="3"/><ellipse cx="15.200" cy="6.200" rx="2.100" ry="3"/><ellipse cx="19.800" cy="11" rx="2" ry="2.700"/></svg>
+    <div class="po-t"><h1>Baño, corte y mucho mimo.</h1><p>Veterinaria y peluquería canina en Quito.</p>
+      <div class="pi"><button type="button" data-s="0">Baño <small>desde $18</small></button><button type="button" data-s="1">Baño y corte <small>desde $28</small></button><button type="button" data-s="2">Consulta <small>$25</small></button></div></div>
+    <button class="na" id="na" type="button" aria-label="Jugar con Nala: tócala para que cambie de expresión"><img class="fx" src="img/nala.webp" alt=""><canvas id="cv" width="10" height="10"></canvas><img class="cop" src="img/copete.webp" alt=""></button>
+    <div class="es-p"></div>
+  </div>
+  <div class="b1">
+    <div class="t ad" id="ad">
+      <img src="img/despues-h.webp" alt="Nala limpia y peinada, con pañuelo de flores"><img class="an" src="img/antes-h.webp" alt="Nala con lodo y despeinada, antes del baño">
+      <span class="l">Antes</span><span class="d">Después</span>
+      <div class="ln"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+      <input type="range" id="rg" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    </div>
+    <button class="t fo x" type="button" data-wa="bano" data-d="Quiero un baño"><img src="img/tinas.webp" alt=""><b>Día de baño</b></button>
+    <button class="t fo y" type="button" data-v="pelu"><img src="img/salon.webp" alt=""><b>Ver los cortes</b></button>
+    <div class="t re" id="re"></div>
+    <div class="t vi oc" id="vi"></div>
+    <button class="t cl1" type="button" data-wa="consulta" data-d="Quiero una consulta"><img src="img/revision.webp" alt=""><b>Consulta<br>veterinaria</b></button>
+    <button class="t em" type="button" data-wa="emer" data-d="Es una emergencia">Urgencias<br>24 horas</button>
+  </div>
+</section>
+
+<section class="view pie-esp" id="pelu">
+  <div class="cab"><h1>Elige su corte</h1></div>
+  <div class="b2" id="b2"></div>
+</section>
+
+<section class="view pie-esp" id="carnet">
+  <div class="cab"><h1>Carnet de Nala</h1></div>
+  <div class="b3">
+    <div class="t pe"><img src="img/despues-v.webp" alt="Nala, con pañuelo de flores"><div><h2>Nala</h2><p>Shih tzu, 4 años. No come pollo.</p></div></div>
+    <div class="t va"><h2>Vacunas</h2><div id="vac"></div><button class="btn" type="button" data-wa="vacuna" data-d="Quiero agendar el refuerzo">Agendar refuerzo</button></div>
+    <div class="t pz"><h2>Peso</h2><svg id="pz" viewBox="0 0 320 130" role="img" aria-label="Peso de Nala en kilos, de 5,8 en julio a 6,4 en diciembre"></svg></div>
+    <div class="t hi"><h2>Últimas visitas</h2><div id="his"></div></div>
+  </div>
+</section>
+
+<section class="view pie-esp" id="equipo">
+  <div class="cab"><h1>El día de hoy</h1><div class="num" id="num"></div></div>
+  <div class="tb" id="tb"></div>
+</section>
+</main>
+<footer class="w pie"><p>Prototipo con marca, mascotas y cifras ficticias. Las fotos son de referencia (Unsplash). El lodo del "antes" y la animación de Nala son montajes digitales sobre la misma foto.</p><button type="button" id="rep">Ver la entrada otra vez</button></footer>
+</div>
+<div class="vivo" id="vivo" aria-live="polite"></div>
+
+<script src="js/mascota-animada.js"></script>
+<script src="js/app.js"></script>
+<script src="js/agente-whatsapp.js"></script></body>
+</html>
