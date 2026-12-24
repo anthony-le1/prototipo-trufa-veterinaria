@@ -2,13 +2,17 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** prototipo visual terminado · sistema en diseño, todavía sin construir · **Actualizado:** 2026-12-24
+**Estado:** prototipo visual terminado · la construcción todavía no empieza; esta guía se completa primero · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind · shadcn/ui · Supabase (PostgreSQL, RLS, Auth, Storage, Realtime, Edge Functions) · Vercel
 
-## Documentación
+## Contenido
+
+[Qué resuelve](#qué-resuelve) · [Pilares](#pilares) · [Diseño](#diseño) · [Arquitectura](#arquitectura) · [Tecnologías](#tecnologías) · [Módulos](#módulos) · [Roles](#roles) · [Modelo de datos](#modelo-de-datos) · [Seguridad](#seguridad-y-datos-personales) · [Costos](#ambientes-y-costos) · [Plan](#plan-de-construcción)
+
+**En archivos aparte**
 
 - [Base de datos](docs/BASE-DE-DATOS.md): tablas, reglas, permisos y funciones
 - [Decisiones](docs/DECISIONES.md): qué se propone, por qué y qué falta preguntar
@@ -27,6 +31,191 @@ Las citas se anotan en papel, el dueño llama para saber si su mascota está lis
 3. **Un solo sistema, dos diseños.** Trufa y [Lomito](https://github.com/anthony-le1/prototipo-lomito-peluqueria-canina) comparten datos y funciones; cambian los colores, las fotos y los textos.
 4. **Listo para más de un cliente.** Toda tabla de negocio lleva `negocio_id`. Aunque se empiece con una sola peluquería, queda listo para vender el mismo sistema a otra.
 5. **Nada se borra.** Los registros se desactivan o se anulan con motivo. La excepción es el derecho de eliminación de datos personales, que se anonimizan.
+
+## Diseño
+
+> El prototipo es la referencia visual. Esta sección describe cómo es hoy y se actualiza cuando algo cambie. Si no coinciden, manda lo que diga el [registro de cambios](#registro-de-cambios-de-diseño); si el cambio no está anotado, manda el prototipo.
+
+![Animación de la portada de Trufa](docs/pantallas/animacion.gif)
+
+El GIF va a 5 cuadros por segundo para que pese poco; en el prototipo el movimiento es fluido.
+
+**Estilo:** Bento cálido. Bloques redondeados, rosa y vino. La protagonista es Nala: mira, parpadea y saca la lengua.
+
+**Frase de portada:** Baño, corte y mucho mimo.
+
+### Color
+
+![Paleta de Trufa](docs/pantallas/paleta.svg)
+
+| Nombre | Valor | Dónde se usa |
+|---|---|---|
+| `fondo` | `#F7F1EC` | Fondo general, leche |
+| `crema` | `#F4E7D8` | Fondo de la portada |
+| `tinta` | `#3D1220` | Vino: texto, botones y bloque oscuro |
+| `tinta-2` | `#5A2134` | Vino claro para capas sobre el oscuro |
+| `tinta-suave` | `#6E4F58` | Texto secundario |
+| `rosa` | `#EA93B2` | Forma grande de la portada |
+| `rubor` | `#F5DAE2` | Bloques claros y pestaña bajo el cursor |
+| `arena` | `#EADFD3` | Bloques neutros y columnas del tablero |
+| `frambuesa` | `#B5184C` | Título y huellas |
+| `canela` | `#A9592A` | Detalles |
+| `blanco` | `#FFFDFB` | Tarjetas y texto sobre vino |
+| `borde-control` | `#957680` | Bordes de fichas y campos |
+
+Contraste calculado con la fórmula de WCAG 2.2:
+
+| Uso | Colores | Contraste | Resultado |
+|---|---|---|---|
+| Texto | `#3D1220` sobre `#F7F1EC` | 14,3:1 | Cumple para texto |
+| Texto secundario | `#6E4F58` sobre `#F7F1EC` | 6,4:1 | Cumple para texto |
+| Botón principal | `#FFFDFB` sobre `#3D1220` | 15,8:1 | Cumple para texto |
+| Título sobre la crema | `#B5184C` sobre `#F4E7D8` | 5,3:1 | Cumple para texto |
+| Borde de control | `#957680` sobre `#F7F1EC` | 3,6:1 | Cumple para controles |
+
+### Tipografía
+
+| Uso | Familia | Peso | Medida |
+|---|---|---|---|
+| Título de portada y logotipo | Caprasimo | 400 | `clamp(3rem, 6.5vw, 6.4rem)`, interlineado 0.98 |
+| Títulos de bloque | Familjen Grotesk | 500 | Espaciado −0.03em, interlineado 1.02 |
+| Texto | Figtree | 400 a 600 | `1rem`, interlineado 1.5 |
+
+En el sistema se cargan con `next/font`, sin pedirlas a Google desde el navegador.
+
+### Formas y espacios
+
+| Elemento | Valor |
+|---|---|
+| Radio de bloques | 26 px; 22 px en celular |
+| Botones | Píldora de 52 a 56 px de alto |
+| Separación entre bloques | 12 px |
+| Ancho máximo | 1440 px |
+| Cabecera | 72 px, sobre la portada |
+| Bordes | Casi no se usan: los bloques se separan por color |
+| Cortes de pantalla | 1080, 860, 640 y 520 px |
+
+### Portada
+
+Texto a la izquierda y Nala a la derecha, sobre una mancha rosa. Tres botones con servicio y precio. Abajo, borde de espuma; alrededor, burbujas y huellas.
+
+### Pantallas
+
+| | |
+|---|---|
+| ![Inicio de Trufa](docs/pantallas/02-inicio.jpg)<br/>**Inicio.** Comparador, reserva, estado en vivo y accesos | ![Peluquería de Trufa](docs/pantallas/03-pelu.jpg)<br/>**Peluquería.** Elige corte, tamaño, pelaje y extras; el precio se calcula |
+| ![Carnet de Trufa](docs/pantallas/04-carnet.jpg)<br/>**Carnet.** Vacunas, peso y visitas | ![Equipo de Trufa](docs/pantallas/05-equipo.jpg)<br/>**Equipo.** Tablero del día y avisos por WhatsApp |
+
+### Componentes
+
+| Componente | Cómo es |
+|---|---|
+| **Pestañas** | Píldoras; la activa va rellena con la tinta de la marca |
+| **Bloque** | Rectángulo redondeado con un solo tema; foto completa o color plano |
+| **Opciones** | Fichas de servicio, tamaño y hora: borde fino, relleno al elegir |
+| **Tarjeta de corte** | Foto alta con nombre y descripción sobre degradado; marca de selección arriba |
+| **Comparador** | Antes y después con tirador central; se arrastra o se usa con el teclado |
+| **Barra de avance** | Cinco tramos que muestran en qué etapa está la mascota |
+| **Tablero** | Cinco columnas; cada tarjeta tiene un solo botón con el siguiente paso |
+
+### Movimiento
+
+| Qué se mueve | Cuándo | Cómo | Técnica |
+|---|---|---|---|
+| **Entrada** | Al abrir | 4,35 s: Nala antes y después del baño, entre burbujas; «Así llega. Así sale.»; se puede saltar | CSS · `js/app.js` |
+| **Nala** | Siempre | Respira, parpadea cada 2 a 5 s, ladea la cabeza y sigue el cursor | WebGL sobre una sola foto · `js/mascota-animada.js` |
+| **Expresiones** | Al pasar por los botones o tocarla | Baño: ojos cerrados y espuma; corte: feliz; consulta: curiosa | WebGL |
+| **Burbujas** | Siempre | Suben en 11 a 20 s y revientan al tocarlas; Nala se sacude | CSS + JS |
+| **Formas de fondo** | Siempre | Cambian de contorno en ciclos de 15 y 19 s | CSS |
+| **Huellas y espuma** | Siempre | Huellas en ciclo de 7 s; la espuma se mueve en 9 s | CSS |
+| **Cambio de sección** | Al navegar | Sube 12 px y aparece en 0,55 s | CSS |
+
+- **Curva:** `cubic-bezier(.22, 1, .36, 1)`: arranca rápido y frena suave.
+- **Movimiento reducido:** sin entrada; Nala queda en su foto y las formas no se mueven.
+- **Rendimiento:** la animación de la portada se detiene cuando sale de la pantalla.
+
+### Agente de WhatsApp
+
+| | |
+|---|---|
+| ![Trufa en celular](docs/pantallas/celular-portada.jpg) | ![Agente de WhatsApp de Trufa en celular](docs/pantallas/celular-whatsapp.jpg) |
+
+- **Posición:** abajo a la derecha. No oscurece ni tapa la página; el mismo botón abre y cierra.
+- **Botón:** círculo de 54 px, verde `#25D366`.
+- **Ventana:** 304 × 448 px como máximo, radio de 18 px; en celular, 276 px de ancho.
+- **Verde de WhatsApp** `#008069` en la cabecera y en los mensajes de la persona, con texto blanco.
+- **Colores de la marca** en el resto: fondo `#FFFDFB`, texto `#3D1220`, mensajes del agente `#F7E6EB` y avisos urgentes `#9C2B3F`.
+- **Contenido:** menú con opciones y chat con respuestas por palabras clave.
+
+### Celular y accesibilidad
+
+- Se usa completo en celular: las columnas se apilan y los botones conservan su tamaño.
+- Todo se maneja con teclado, con foco visible.
+- Ningún estado depende solo del color: lleva texto o glifo.
+- Las animaciones decorativas no se anuncian a los lectores de pantalla.
+
+### Cómo pasa el diseño al sistema
+
+Estos son los valores del prototipo con los nombres que usa shadcn/ui. Van en `src/app/globals.css`:
+
+```css
+:root {
+  --background: #F7F1EC;
+  --foreground: #3D1220;
+  --card: #FFFDFB;
+  --card-foreground: #3D1220;
+  --popover: #FFFDFB;
+  --popover-foreground: #3D1220;
+  --primary: #3D1220;
+  --primary-foreground: #FFFDFB;
+  --secondary: #F5DAE2;
+  --secondary-foreground: #3D1220;
+  --muted: #EADFD3;
+  --muted-foreground: #6E4F58;
+  --accent: #F5DAE2;
+  --accent-foreground: #3D1220;
+  --border: rgba(61, 18, 32, 0.16);
+  --input: #957680;
+  --ring: #3D1220;
+  --radius: 26px;
+
+  /* propios de la marca */
+  --marca-crema: #F4E7D8;
+  --marca-tinta-2: #5A2134;
+  --marca-rosa: #EA93B2;
+  --marca-frambuesa: #B5184C;
+  --marca-canela: #A9592A;
+}
+```
+
+- Cada componente usa estas variables; ningún color se escribe suelto. Así, cambiar un tono es cambiar una línea.
+- Las animaciones en Canvas o WebGL se reutilizan como componentes de cliente que cargan después del texto. No hace falta otra librería.
+- El panel no lleva animaciones de portada: ahí importa trabajar rápido.
+
+### Qué se mantiene y qué puede cambiar
+
+**Se mantiene**
+- Nala animada con su propia foto: mismos rasgos, sin convertirla en caricatura.
+- **El antes y el después siempre son del mismo perro.**
+- Rosa, vino y frambuesa; en Lomito no se usa rosa.
+- Un solo tema por bloque y esquinas de 26 px.
+
+**Puede cambiar**
+- Fotos, textos, precios y datos de ejemplo: hoy son ficticios.
+- Nombre, logotipo y color de acento, cuando exista una marca real.
+- Orden de las secciones y cantidad de módulos visibles, según lo que contrate el cliente.
+- La posición de los bloques en Inicio, si las pruebas con usuarios lo piden.
+
+**Por ajustar**
+- En tableta horizontal, los botones de la portada quedan muy cerca de los ojos de Nala. Conviene bajarla o pasar los botones a otra línea.
+
+### Registro de cambios de diseño
+
+Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
+
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
 
 ## Arquitectura
 
@@ -126,7 +315,7 @@ sequenceDiagram
 | Necesidad | Herramienta | Por qué |
 |---|---|---|
 | Sitio y panel | Next.js + TypeScript | Un solo lenguaje, buen SEO y vista previa al compartir por WhatsApp |
-| Estilos | Tailwind CSS + shadcn/ui | Los colores del prototipo pasan a variables del tema |
+| Estilos | Tailwind CSS + shadcn/ui | Los valores del [diseño](#cómo-pasa-el-diseño-al-sistema) pasan a variables del tema |
 | Datos en el panel | supabase-js + TanStack Query | Caché, reintentos y estados de carga |
 | Formularios | React Hook Form + Zod | La misma validación en el navegador y en el servidor |
 | Base de datos | PostgreSQL en Supabase | Permisos por fila y restricciones que impiden cruces |
@@ -270,7 +459,7 @@ Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y qued
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-Las fechas se definen cuando un cliente confirme. Hasta entonces solo se usan datos ficticios.
+**Este plan no ha empezado.** Se activa cuando Anthony lo decida o un cliente confirme; antes se revisa el diseño y las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
