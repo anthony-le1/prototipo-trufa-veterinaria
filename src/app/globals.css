@@ -24,6 +24,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
   --color-marca-crema: var(--marca-crema);
   --color-marca-tinta-2: var(--marca-tinta-2);
   --color-marca-rosa: var(--marca-rosa);
@@ -53,6 +54,7 @@
   --border: rgba(61, 18, 32, 0.16);
   --input: #957680;
   --ring: #3d1220;
+  --destructive: #9c2b3f;
   --radius: 26px;
   --marca-crema: #f4e7d8;
   --marca-tinta-2: #5a2134;

@@ -18,6 +18,11 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-12 | La gran escala se calcula antes de aceptar datos reales | Puede obligar a tener delegado y auditoría | Aprobada 2026-12-24 |
 | D-13 | Si hay panel, el negocio es responsable y la empresa de Anthony, encargada | Cada parte sabe qué debe cumplir | Aprobada 2026-12-24 |
 | D-14 | Vender por niveles: web, web con agente o sistema con panel | No todos los clientes necesitan el panel; el contrato y las obligaciones cambian con cada nivel | Aprobada 2026-12-24 |
+| D-15 | Se construye hacia el nivel 3, con las fases S1 a S7 en orden | Los niveles 1 y 2 salen del mismo código desactivando módulos | Aprobada 2026-12-24 |
+| D-16 | La auditoría se protege con disparadores, no solo con permisos | Los permisos no frenan a `service_role` ni a una función con permisos elevados | Aprobada 2026-12-24 |
+| D-17 | Los contadores de acceso exigen un secreto del servidor guardado en Vault | Sin él, cualquiera con la clave pública podría bloquear la cuenta de otra persona | Aprobada 2026-12-24 |
+| D-18 | Solo gerencia está obligada a usar dos pasos | Es el rol con acceso a usuarios, precios y reportes; recepción y profesionales entran rápido en el local. Se puede extender a veterinaria si sus consultas lo justifican | Aprobada 2026-12-24 |
+| D-19 | Invitar, cambiar rol y desactivar se hacen solo con funciones; al desactivar se cierran las sesiones | Cada cambio de permisos queda auditado y nadie se cambia su propio rol | Aprobada 2026-12-24 |
 
 ## Preguntas para el primer cliente
 

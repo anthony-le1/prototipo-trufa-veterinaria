@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 · Cimientos en curso: Next.js y Supabase local listos, prototipo visual en `docs/prototipo/` · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso hecha en local (login, dos pasos, invitación y auditoría), falta la CI en verde · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -221,6 +221,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 |---|---|---|
 | 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
 | 2026-12-24 | Portada en tableta: [dos columnas en horizontal](docs/pantallas/tableta.jpg) y Nala más abajo en vertical | En tableta, los botones de la portada quedaban sobre el perro |
+| 2026-12-24 | Panel: [acceso](docs/pantallas/06-panel-acceso.png) sobre crema con tarjeta blanca y [usuarios](docs/pantallas/07-panel-usuarios.png) con cabecera vino. Botones y campos en píldora de 44 px; sin animaciones | Primeras pantallas del sistema (S1) |
 
 ## Arquitectura
 
@@ -451,7 +452,7 @@ supabase/
 docs/                     Esta documentación
 ```
 
-Hoy la raíz contiene el prototipo. En la S0 se mueve a `docs/prototipo/` y queda como guía visual, igual que en GymOS.
+El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en GymOS.
 
 ## Plan de construcción
 
@@ -488,10 +489,13 @@ npm install
 cp .env.example .env.local      # pega la anon key que muestra el paso siguiente
 npx supabase start              # base local: API en :55521, Studio en :55523
 npx supabase db reset           # migraciones y datos ficticios
+npm run configurar:local        # secreto del servidor en Vault y en .env.local
 npm run tipos:bd                # regenera src/types/database.ts
 npm run dev                     # http://localhost:3006
 npm run test:bd                 # pruebas de permisos y RLS
 ```
+
+Usuarios de prueba: `gerencia@`, `recepcion@`, `peluquero@` y `veterinario@trufa-demo.test`, todos con `Demo12345!`. Gerencia activa los dos pasos la primera vez. Los correos de invitación y recuperación llegan a Mailpit, en `http://127.0.0.1:55524`.
 
 Cada prototipo usa puertos propios, así que pueden correr a la vez sin chocar con GymOS. El manual de uso está en [Prototipo](docs/PROTOTIPO.md).
 

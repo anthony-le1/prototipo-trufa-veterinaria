@@ -31,10 +31,12 @@ begin
     and not (privilege_type = 'SELECT' and table_name like 'web\_%');
   assert v_lista is null, 'Permisos de más para anon: ' || v_lista;
 
-  -- 4. Ninguna función se puede llamar sin sesión (lista cerrada, vacía en S0)
+  -- 4. Solo estas funciones se llaman sin sesión, y todas exigen el secreto del servidor (S1)
   select string_agg(p.proname, ', ') into v_lista from pg_proc p
   where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype
-    and has_function_privilege('anon', p.oid, 'execute');
+    and has_function_privilege('anon', p.oid, 'execute')
+    and p.proname not in ('login_bloqueado', 'registrar_intento_login_fallido',
+                          'permitir_recuperacion', 'permitir_ingreso');
   assert v_lista is null, 'Funciones abiertas a anon: ' || v_lista;
 
   -- 5. Toda función con permisos elevados fija su search_path
@@ -69,11 +71,12 @@ begin
   select id into v_neg_a from negocios where slug = 'trufa-demo';
   insert into negocios (id, nombre, slug) values (v_neg_b, 'Negocio B (prueba)', 'negocio-b-prueba');
   insert into auth.users (id, email) values (v_ger_b, 'gerencia-b@example.com');
-  insert into perfiles (id, negocio_id, nombre, rol) values (v_ger_b, v_neg_b, 'Gerencia B', 'gerencia');
+  insert into perfiles (id, negocio_id, nombre, correo, rol)
+    values (v_ger_b, v_neg_b, 'Gerencia B', 'gerencia-b@example.com', 'gerencia');
   insert into auditoria (negocio_id, accion, tabla) values (v_neg_a, 'prueba', 'negocios');
 
   perform set_config('request.jwt.claims',
-    json_build_object('sub', v_ger_b, 'role', 'authenticated')::text, true);
+    json_build_object('sub', v_ger_b, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   set local role authenticated;
   select count(*) into v_filas from negocios;
   assert v_filas = 1, 'La gerencia de B ve otros negocios';
@@ -85,7 +88,8 @@ begin
   get diagnostics v_filas = row_count;
   assert v_filas = 0, 'La gerencia de B cambia el negocio A';
   begin
-    insert into perfiles (id, negocio_id, nombre, rol) values (v_ger_b, v_neg_a, 'x', 'gerencia');
+    insert into perfiles (id, negocio_id, nombre, correo, rol)
+    values (v_ger_b, v_neg_a, 'x', 'x@example.com', 'gerencia');
     assert false, 'La gerencia de B se crea un perfil en A';
   exception when insufficient_privilege then null;
   end;
@@ -93,7 +97,8 @@ begin
 
   -- 9. Un rol que no es gerencia: ve solo su perfil, no la auditoría, no cambia el negocio
   insert into auth.users (id, email) values (v_rol_a, 'rol-a@example.com');
-  insert into perfiles (id, negocio_id, nombre, rol) values (v_rol_a, v_neg_a, 'Rol A', 'recepcion');
+  insert into perfiles (id, negocio_id, nombre, correo, rol)
+    values (v_rol_a, v_neg_a, 'Rol A', 'rol-a@example.com', 'recepcion');
   perform set_config('request.jwt.claims',
     json_build_object('sub', v_rol_a, 'role', 'authenticated')::text, true);
   set local role authenticated;

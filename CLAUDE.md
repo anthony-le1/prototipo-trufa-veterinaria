@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-**S0 · Cimientos en curso** desde el 2026-12-24, por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Las fases S1 en adelante no empiezan hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
+**S0 cerrada y S1 · Acceso hecha en local** (2026-12-24), por pedido de Anthony. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. Las fases S2 en adelante no empiezan hasta que Anthony lo pida. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
 
 ## Qué leer
 
@@ -34,6 +34,7 @@ npm run dev                          # Next.js en http://localhost:3006
 npx supabase start                   # Supabase local (Docker); API en :55521
 npx supabase migration new <nombre>  # migración nueva; nunca edites una ya aplicada
 npx supabase db reset                # recrea la base con migraciones y seed
+npm run configurar:local             # después de cada reset: secreto del servidor en Vault
 npm run tipos:bd                     # regenera src/types/database.ts (no se edita a mano)
 npm run test:bd                      # pruebas de permisos y RLS
 npm run lint && npm run format:check && npm run build

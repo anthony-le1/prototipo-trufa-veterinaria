@@ -47,6 +47,9 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 | Dato | ¿Se guarda? | Motivo |
 |---|---|---|
 | Nombre, celular, correo opcional del dueño | Sí | Turnos y avisos |
+| Nombre, correo y rol del personal | Sí | Entrar al panel y saber quién hizo cada acción |
+| Correo en los intentos de acceso fallidos | Sí, con plazo | Bloquear la cuenta tras 3 intentos |
+| IP de quien entra o hace una acción | Sí, con plazo | Limitar abusos y auditoría |
 | Mascota: raza, peso, vacunas, notas de manejo | Sí | Atención. No es dato personal por sí solo, pero se protege igual porque está ligado al dueño |
 | Dirección | Solo si hay servicio a domicilio | No se pide para atender en el local |
 | Fotos de antes y después | Con permiso aparte | Publicarlas no es parte del servicio |
@@ -100,6 +103,8 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Conversaciones de WhatsApp | 12 meses |
 | IP en la auditoría | 90 días |
 | IP para limitar abusos | 7 días |
+| Correo en los intentos de acceso fallidos | 1 día sin bloqueo vigente |
+| Personal que deja el negocio | Se desactiva ese día; el registro queda por la auditoría |
 | Respaldos | 30 días |
 
 Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los plazos tributarios, fuera de este sistema.
@@ -112,7 +117,7 @@ Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los
 | Vercel | Alojamiento web | IP y solicitudes | Previsto |
 | Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Previsto |
 | Resend | Correo | Correo y contenido del aviso | Previsto |
-| Cloudflare | Turnstile | IP y señales del navegador | Previsto |
+| Cloudflare | Turnstile en el acceso y la recuperación, con `@marsidev/react-turnstile` | IP y señales del navegador | En uso en local con la clave de prueba |
 | Proveedor de IA | Respuestas del agente | Solo el texto necesario, sin identificadores | **No activo** |
 
 - Todos operan fuera del Ecuador. La SPDP indicó en 2026 que un encargado en el extranjero **no** es una transferencia internacional, siempre que haya un encargo válido y no use los datos para fines propios. Es una opinión no vinculante. [Oficio 0300](https://www.spdp.gob.ec/docs/consultas-absueltas/2026-2/oficio-n-spdp-ird-2026-0300-o/)

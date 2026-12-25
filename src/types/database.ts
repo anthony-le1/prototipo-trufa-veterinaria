@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "auditoria": {
                   Row: {
-                    "accion": string,"creado_en": string,"detalle": Json | null,"id": string,"negocio_id": string,"registro_id": string | null,"tabla": string,"usuario_id": string | null
+                    "accion": string,"creado_en": string,"detalle": Json | null,"id": string,"ip": unknown,"negocio_id": string,"registro_id": string | null,"tabla": string,"usuario_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "accion": string,"creado_en"?: string,"detalle"?: Json | null,"id"?: string,"negocio_id": string,"registro_id"?: string | null,"tabla": string,"usuario_id"?: string | null
+                    "accion": string,"creado_en"?: string,"detalle"?: Json | null,"id"?: string,"ip"?: unknown,"negocio_id": string,"registro_id"?: string | null,"tabla": string,"usuario_id"?: string | null
                   }
                   Update: {
-                    "accion"?: string,"creado_en"?: string,"detalle"?: Json | null,"id"?: string,"negocio_id"?: string,"registro_id"?: string | null,"tabla"?: string,"usuario_id"?: string | null
+                    "accion"?: string,"creado_en"?: string,"detalle"?: Json | null,"id"?: string,"ip"?: unknown,"negocio_id"?: string,"registro_id"?: string | null,"tabla"?: string,"usuario_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -153,14 +153,14 @@ isOneToOne: false
                   ]
                 },"perfiles": {
                   Row: {
-                    "activo": boolean,"creado_en": string,"id": string,"negocio_id": string,"nombre": string,"rol": string
+                    "activo": boolean,"correo": string,"creado_en": string,"id": string,"negocio_id": string,"nombre": string,"rol": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"creado_en"?: string,"id": string,"negocio_id": string,"nombre": string,"rol": string
+                    "activo"?: boolean,"correo": string,"creado_en"?: string,"id": string,"negocio_id": string,"nombre": string,"rol": string
                   }
                   Update: {
-                    "activo"?: boolean,"creado_en"?: string,"id"?: string,"negocio_id"?: string,"nombre"?: string,"rol"?: string
+                    "activo"?: boolean,"correo"?: string,"creado_en"?: string,"id"?: string,"negocio_id"?: string,"nombre"?: string,"rol"?: string
                   }
                   Relationships: [
                     {
@@ -177,8 +177,54 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "consumir_cuota":
+            "auditar_acceso":
+{ Args: { "p_accion": string,"p_usuario": string }; Returns: undefined
+                           },
+"borrar_datos_vencidos":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"cambiar_estado_usuario":
+{ Args: { "p_activo": boolean,"p_usuario": string }; Returns: undefined
+                           },
+"cambiar_rol_usuario":
+{ Args: { "p_rol": string,"p_usuario": string }; Returns: undefined
+                           },
+"consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
+                           },
+"crear_perfil_invitado":
+{ Args: { "p_nombre": string,"p_rol": string,"p_usuario": string }; Returns: undefined
+                           },
+"cuota_usada":
+{ Args: { "p_clave": string,"p_ventana_segundos": number }; Returns: number
+                           },
+"exigir_gerencia_sobre":
+{ Args: { "p_usuario": string }; Returns: {
+              "activo": boolean,
+"correo": string,
+"creado_en": string,
+"id": string,
+"negocio_id": string,
+"nombre": string,
+"rol": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "perfiles"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"exigir_otra_gerencia":
+{ Args: { "p_excluir": string,"p_negocio": string }; Returns: undefined
+                           },
+"exigir_secreto_servidor":
+{ Args: { "p_secreto": string }; Returns: undefined
+                           },
+"limpiar_intentos_login":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"login_bloqueado":
+{ Args: { "p_correo": string,"p_secreto": string }; Returns: string
                            },
 "mi_negocio":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -186,8 +232,17 @@ isOneToOne: false
 "mi_rol":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"permitir_ingreso":
+{ Args: { "p_contar": boolean,"p_ip": string,"p_secreto": string }; Returns: boolean
+                           },
+"permitir_recuperacion":
+{ Args: { "p_contar": boolean,"p_correo": string,"p_secreto": string }; Returns: boolean
+                           },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
+                           },
+"registrar_intento_login_fallido":
+{ Args: { "p_correo": string,"p_secreto": string }; Returns: string
                            }
           }
           Enums: {
