@@ -1,6 +1,6 @@
 # Base de datos de Trufa
 
-Diseño propuesto para PostgreSQL en Supabase. Todavía no hay migraciones. Vuelve al [README](../README.md).
+Diseño para PostgreSQL en Supabase. Lo que ya existe está en `supabase/migrations/`; el resto es la propuesta para las fases siguientes. Vuelve al [README](../README.md).
 
 ## Convenciones
 
