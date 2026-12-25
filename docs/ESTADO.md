@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S1 · Acceso, hecha en local; falta la CI en verde en GitHub (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S1 · Acceso cerrada; S2 espera a que Anthony la pida (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -18,7 +18,7 @@
 - Migración `20261224010000_s0_auditoria_intocable.sql`: disparadores que impiden editar, borrar o vaciar la auditoría (también a `service_role`), columna `ip` y tarea `limpieza-diaria` con `pg_cron` a las 04:00 de Ecuador (`borrar_datos_vencidos()`: IP de auditoría a 90 días, límites a 7 días, intentos de acceso a 1 día).
 - CI en `.github/workflows/ci.yml`: lint, Prettier, build, `npm audit` y pruebas de la base. Verde con el commit `9bff7ca`.
 
-### S1 · Acceso (en local, 2026-12-24)
+### S1 · Acceso (cerrada el 2026-12-24, CI en verde con `3d58941`)
 
 - Migración `20261224020000_s1_acceso.sql`:
   - `exigir_secreto_servidor()` con el secreto `secreto_servidor` de Vault (D-17).
@@ -36,7 +36,7 @@
 
 ## En curso 🔄
 
-- Commit y push de S0 y S1, y CI en verde en GitHub. La CI necesita poder arrancar Supabase con el CAPTCHA activo (usa la clave de prueba de `config.jsonc`).
+- Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 

@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 cerrada · S1 · Acceso hecha en local (login, dos pasos, invitación y auditoría), falta la CI en verde · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
