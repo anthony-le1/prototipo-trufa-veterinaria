@@ -34,6 +34,10 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-28 | Sin credenciales de WhatsApp, el aviso queda «simulado» y recepción tiene un enlace para avisar a mano | El flujo se puede mostrar completo sin una cuenta de Meta; al conectarla no cambia nada más | Propuesta 2026-12-25 |
 | D-29 | El carnet se abre con un token de 32 bytes en la ruta `/carnet/<token>`, vence al año y crear uno nuevo revoca el anterior | Un solo enlace activo es fácil de explicar al dueño; la base guarda solo el hash y limita 60 aperturas cada 10 minutos por IP | Propuesta 2026-12-25 |
 | D-30 | Registra vacunas la veterinaria o gerencia; el peso lo registra cualquiera del equipo; no se editan (se agrega una nueva) | La vacuna es un acto clínico; el peso se toma también al bañar. Las correcciones quedan para después del prototipo | Propuesta 2026-12-25 |
+| D-31 | El agente es de menú y palabras clave, y su lógica vive en la base (`atender_mensaje`) | Regla 7 e IA.md: sin modelo. En la base se prueba con SQL y el webhook no decide nada | Propuesta 2026-12-25 |
+| D-32 | El webhook de WhatsApp no pide JWT; verifica la firma `X-Hub-Signature-256` con el secreto de la app | Meta no puede mandar un JWT de Supabase; la firma HMAC es el control que Meta ofrece | Propuesta 2026-12-25 |
+| D-33 | Una emergencia se detecta por palabras clave: el asistente da el teléfono, deja de responder, asigna la conversación a la guardia (`perfil_guardia`) y le avisa a `celular_guardia`, una vez por hora | «Una emergencia llega a una persona»: nunca queda esperando al menú | Propuesta 2026-12-25 |
+| D-34 | El simulador del panel solo acepta números ficticios 593990000xxx | Sirve para presentar el agente sin cuenta de Meta y sin escribirle a nadie real | Propuesta 2026-12-25 |
 
 ## Preguntas para el primer cliente
 

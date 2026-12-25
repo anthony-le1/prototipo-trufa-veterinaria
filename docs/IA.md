@@ -2,7 +2,7 @@
 
 > **Guía técnica, no asesoría legal.** Un abogado ecuatoriano especializado en datos personales debe revisarla antes de usar datos reales o firmar un contrato.
 
-Vuelve al [README](../README.md). **Estado: apagada.** El agente empieza con menú y palabras clave. Un modelo se agrega solo si la peluquería lo necesita y se cumple esta guía.
+Vuelve al [README](../README.md). **Estado: apagada.** El agente de menú y palabras clave ya existe (S6, `atender_mensaje` en la base): no usa ningún modelo. Un modelo se agrega solo si la peluquería lo necesita y se cumple esta guía.
 
 ## Cuándo vale la pena
 

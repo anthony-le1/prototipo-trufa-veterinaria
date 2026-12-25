@@ -1,4 +1,4 @@
-import { LogOut } from "lucide-react";
+import { LogOut, Siren } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { NOMBRE_ROL, type Rol } from "@/lib/roles";
@@ -10,11 +10,13 @@ export function Marco({
   negocio,
   usuario,
   rol,
+  emergencias = 0,
   children,
 }: {
   negocio: string;
   usuario: string;
   rol: Rol;
+  emergencias?: number;
   children: React.ReactNode;
 }) {
   const enlaces: Enlace[] = [
@@ -22,6 +24,7 @@ export function Marco({
     { href: "/panel/tablero", texto: "Tablero" },
     { href: "/panel/agenda", texto: "Agenda" },
     { href: "/panel/mascotas", texto: "Mascotas" },
+    ...(rol !== "peluquero" ? [{ href: "/panel/conversaciones", texto: "Mensajes" }] : []),
     { href: "/panel/servicios", texto: "Servicios" },
     { href: "/panel/horario", texto: "Horario" },
     ...(rol === "gerencia" ? [{ href: "/panel/usuarios", texto: "Usuarios" }] : []),
@@ -70,6 +73,18 @@ export function Marco({
           </div>
         </div>
       </header>
+      {emergencias > 0 && (
+        <a
+          href="/panel/conversaciones"
+          role="alert"
+          className="flex min-h-12 items-center justify-center gap-2 bg-destructive px-4 py-2 text-center font-semibold text-white"
+        >
+          <Siren aria-hidden className="size-5" />
+          {emergencias === 1
+            ? "Hay una emergencia por WhatsApp esperando respuesta"
+            : `Hay ${emergencias} emergencias por WhatsApp esperando respuesta`}
+        </a>
+      )}
       <div id="contenido" className="flex flex-1 flex-col">
         {children}
       </div>

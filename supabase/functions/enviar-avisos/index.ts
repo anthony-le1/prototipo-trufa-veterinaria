@@ -8,39 +8,52 @@ type Aviso = {
   canal: string;
   destinatario: string;
   tipo: string;
-  datos: { nombre?: string; mascota?: string; negocio?: string };
+  datos: Record<string, string | undefined>;
   intentos: number;
 };
 
 const sinSesion = { persistSession: false, autoRefreshToken: false };
 
+// Plantillas aprobadas por Meta para escribir primero; «respuesta» va dentro de las 24 horas
+// del último mensaje del cliente y puede ser texto libre. La IA está apagada (regla 7).
+const PLANTILLAS: Record<string, { nombre: string; campos: string[] }> = {
+  lista: { nombre: "mascota_lista", campos: ["nombre", "mascota"] },
+  vacuna: { nombre: "recordatorio_vacuna", campos: ["nombre", "mascota", "vacuna", "fecha"] },
+  cita: { nombre: "recordatorio_cita", campos: ["nombre", "mascota", "servicio", "hora"] },
+  emergencia: { nombre: "emergencia_guardia", campos: ["negocio"] },
+};
+
+function mensajeDe(aviso: Aviso) {
+  if (aviso.tipo === "respuesta") {
+    return { type: "text", text: { body: aviso.datos.texto ?? "", preview_url: true } };
+  }
+  const p = PLANTILLAS[aviso.tipo];
+  if (!p) throw new Error("tipo_desconocido");
+  return {
+    type: "template",
+    template: {
+      name: Deno.env.get(`WHATSAPP_PLANTILLA_${aviso.tipo.toUpperCase()}`) ?? p.nombre,
+      language: { code: "es" },
+      components: [
+        {
+          type: "body",
+          parameters: p.campos.map((c) => ({ type: "text", text: aviso.datos[c] ?? "" })),
+        },
+      ],
+    },
+  };
+}
+
 async function enviarWhatsApp(aviso: Aviso): Promise<"enviado" | "simulado"> {
   const token = Deno.env.get("WHATSAPP_TOKEN");
   const telefono = Deno.env.get("WHATSAPP_PHONE_NUMBER_ID");
-  // La IA está apagada (regla 7): el texto es una plantilla fija aprobada por Meta
+  const cuerpo = mensajeDe(aviso);
   if (!token || !telefono) return "simulado";
 
   const respuesta = await fetch(`https://graph.facebook.com/v21.0/${telefono}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      messaging_product: "whatsapp",
-      to: aviso.destinatario,
-      type: "template",
-      template: {
-        name: Deno.env.get("WHATSAPP_PLANTILLA_LISTA") ?? "mascota_lista",
-        language: { code: "es" },
-        components: [
-          {
-            type: "body",
-            parameters: [
-              { type: "text", text: aviso.datos.nombre ?? "" },
-              { type: "text", text: aviso.datos.mascota ?? "" },
-            ],
-          },
-        ],
-      },
-    }),
+    body: JSON.stringify({ messaging_product: "whatsapp", to: aviso.destinatario, ...cuerpo }),
   });
   if (!respuesta.ok) throw new Error(`whatsapp_${respuesta.status}`);
   return "enviado";

@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -226,6 +226,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-25 | [Reserva en línea](docs/pantallas/12-reservar.jpg) con resumen fijo en vino y [confirmación](docs/pantallas/13-reserva-lista.jpg). Panel: [agenda por profesional](docs/pantallas/14-panel-agenda.jpg), [cita nueva](docs/pantallas/15-panel-nueva-cita.jpg) y [ficha de la mascota](docs/pantallas/16-panel-ficha.jpg). Las alergias y notas se marcan en crema | S3 |
 | 2026-12-25 | [Tablero del día](docs/pantallas/17-panel-tablero.jpg): franja crema «por llegar», seis columnas en arena y la de «lista» en rubor | S4 |
 | 2026-12-25 | [Carnet público](docs/pantallas/19-carnet-publico.jpg) igual al prototipo (rosa, blanco, arena y rubor) y [ficha con vacunas y peso](docs/pantallas/18-panel-ficha-salud.jpg) | S5 |
+| 2026-12-25 | [Mensajes con emergencia](docs/pantallas/20-panel-mensajes-emergencia.jpg): franja roja en todo el panel; burbujas blancas del cliente, rubor del asistente y tinta del equipo. [Simulador](docs/pantallas/21-panel-probar-asistente.jpg) | S6 |
 
 ## Arquitectura
 

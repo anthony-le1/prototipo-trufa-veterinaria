@@ -488,6 +488,10 @@
     // pg_cron (clave de servicio) o el equipo con sesión; la función lo vuelve a comprobar
     "enviar-avisos": {
       "verify_jwt": true
+    },
+    // Meta no manda JWT: la función verifica la firma X-Hub-Signature-256 (D-32)
+    "whatsapp-webhook": {
+      "verify_jwt": false
     }
   },
 

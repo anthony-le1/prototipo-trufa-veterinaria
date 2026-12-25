@@ -181,3 +181,16 @@ begin
   select v_neg, v_nala, kg, v_hoy - dias
   from (values (5.8, 150), (5.9, 120), (6.1, 95), (6.2, 62), (6.3, 34), (6.4, 0)) as t (kg, dias);
 end $$;
+
+-- S6: guardia de emergencias y dirección del sitio (FICTICIOS), y una conversación de ejemplo.
+-- La conversación entra por el mismo camino que un mensaje real (atender_mensaje).
+update negocios
+set celular_guardia = '593990000099',
+    perfil_guardia = '33333333-3333-3333-3333-333333333333',
+    sitio_url = 'http://localhost:3006'
+where id = '11111111-1111-1111-1111-111111111111';
+
+select atender_mensaje('11111111-1111-1111-1111-111111111111', '593990000102', 'Hola, ¿cuánto cuesta el baño?', 'seed:1');
+select atender_mensaje('11111111-1111-1111-1111-111111111111', '593990000102', '1', 'seed:2');
+-- Los avisos de ejemplo quedan como simulados para no enviarse al levantar la demo
+update avisos set estado = 'simulado', enviado_en = now() where tipo = 'respuesta';

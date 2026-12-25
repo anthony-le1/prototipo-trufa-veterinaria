@@ -52,3 +52,15 @@ select case
 end;
 SQL
 echo "Avisos: pg_cron ya puede llamar a enviar-avisos"
+
+# Secretos locales de las Edge Functions (S6): firma del webhook de WhatsApp. Valores al azar,
+# solo para probar en local; en la nube se cargan con `supabase secrets set`.
+env_funciones="supabase/functions/.env"
+if [[ ! -f "$env_funciones" ]]; then
+  {
+    echo "NEGOCIO_SLUG=trufa-demo"
+    echo "WHATSAPP_APP_SECRET=$(openssl rand -hex 32)"
+    echo "WHATSAPP_VERIFY_TOKEN=$(openssl rand -hex 16)"
+  } > "$env_funciones"
+  echo "Creado $env_funciones (reinicia Supabase para que las funciones lo lean)"
+fi

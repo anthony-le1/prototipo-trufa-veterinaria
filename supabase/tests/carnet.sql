@@ -8,7 +8,7 @@ declare
   v_rec uuid := '33333333-3333-3333-3333-333333333333';
   v_pel uuid := '44444444-4444-4444-4444-444444444444';
   v_vet uuid := '55555555-5555-5555-5555-555555555555';
-  v_secreto text := (select decrypted_secret from vault.decrypted_secrets where name = 'secreto_servidor');
+  v_secreto text;
   v_nala uuid := (select id from mascotas where negocio_id = v_neg and nombre = 'Nala');
   v_token text;
   v_token2 text;
@@ -17,7 +17,12 @@ declare
   v_neg_b uuid := gen_random_uuid();
   v_ger_b uuid := gen_random_uuid();
 begin
-  assert v_secreto is not null, 'Falta el secreto del servidor: corre npm run configurar:local';
+  -- En la CI no corre configurar:local: la prueba crea el secreto dentro de su transacción
+  select decrypted_secret into v_secreto from vault.decrypted_secrets where name = 'secreto_servidor';
+  if v_secreto is null then
+    v_secreto := encode(gen_random_bytes(24), 'hex');
+    perform vault.create_secret(v_secreto, 'secreto_servidor');
+  end if;
 
   -- 1. Recepción crea el enlace; la base guarda el hash, nunca el token
   perform set_config('request.jwt.claims',

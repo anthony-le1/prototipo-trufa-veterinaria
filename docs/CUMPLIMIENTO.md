@@ -100,7 +100,9 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 |---|---|
 | Contactos que no compraron | 12 meses |
 | Clientes sin actividad | 24 meses; luego se anonimizan |
-| Conversaciones de WhatsApp | 12 meses |
+| Conversaciones de WhatsApp (celular y texto) | 12 meses desde el mensaje; tarea `limpieza-conversaciones` (S6) |
+| Preferencia de recordatorios del dueño (`duenos.recordatorios`) | Mientras exista el dueño; el dueño la apaga escribiendo BAJA |
+| Celular de guardia del negocio (`negocios.celular_guardia`) | Mientras sea la guardia; es de una persona del equipo y se cambia al rotar el turno |
 | Avisos enviados (celular y nombre de pila del dueño, nombre de la mascota) | 90 días; tarea `limpieza-avisos` (S4) |
 | IP en la auditoría | 90 días |
 | IP para limitar abusos | 7 días |
@@ -116,7 +118,7 @@ Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los
 |---|---|---|---|
 | Supabase | Base de datos, sesión y archivos | Todos los del sistema | Previsto |
 | Vercel | Alojamiento web | IP y solicitudes | Previsto |
-| Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Código del aviso «ya está lista» listo en `enviar-avisos`; apagado hasta tener cuenta y plantilla aprobada |
+| Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Webhook `whatsapp-webhook` y envíos de `enviar-avisos` listos (S4 y S6); apagados hasta tener cuenta, plantillas aprobadas y secretos |
 | Resend | Correo | Correo y contenido del aviso | Previsto |
 | Cloudflare | Turnstile en el acceso y la recuperación, con `@marsidev/react-turnstile` | IP y señales del navegador | En uso en local con la clave de prueba |
 | Proveedor de IA | Respuestas del agente | Solo el texto necesario, sin identificadores | **No activo** |

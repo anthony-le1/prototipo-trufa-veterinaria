@@ -201,16 +201,54 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"duenos": {
+                },"conversaciones": {
                   Row: {
-                    "activo": boolean,"celular": string,"correo": string | null,"creado_en": string,"id": string,"negocio_id": string,"nombre": string
+                    "actualizado_en": string,"asignada_a": string | null,"celular": string,"creado_en": string,"dueno_id": string | null,"emergencia_en": string | null,"estado": string,"id": string,"negocio_id": string,"ultimo_entrante_en": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"celular": string,"correo"?: string | null,"creado_en"?: string,"id"?: string,"negocio_id": string,"nombre": string
+                    "actualizado_en"?: string,"asignada_a"?: string | null,"celular": string,"creado_en"?: string,"dueno_id"?: string | null,"emergencia_en"?: string | null,"estado"?: string,"id"?: string,"negocio_id": string,"ultimo_entrante_en"?: string | null
                   }
                   Update: {
-                    "activo"?: boolean,"celular"?: string,"correo"?: string | null,"creado_en"?: string,"id"?: string,"negocio_id"?: string,"nombre"?: string
+                    "actualizado_en"?: string,"asignada_a"?: string | null,"celular"?: string,"creado_en"?: string,"dueno_id"?: string | null,"emergencia_en"?: string | null,"estado"?: string,"id"?: string,"negocio_id"?: string,"ultimo_entrante_en"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "conversaciones_asignada_a_fkey"
+      columns: ["asignada_a"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "conversaciones_dueno_id_negocio_id_fkey"
+      columns: ["dueno_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "duenos"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "conversaciones_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "conversaciones_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"duenos": {
+                  Row: {
+                    "activo": boolean,"celular": string,"correo": string | null,"creado_en": string,"id": string,"negocio_id": string,"nombre": string,"recordatorios": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"celular": string,"correo"?: string | null,"creado_en"?: string,"id"?: string,"negocio_id": string,"nombre": string,"recordatorios"?: boolean
+                  }
+                  Update: {
+                    "activo"?: boolean,"celular"?: string,"correo"?: string | null,"creado_en"?: string,"id"?: string,"negocio_id"?: string,"nombre"?: string,"recordatorios"?: boolean
                   }
                   Relationships: [
                     {
@@ -403,6 +441,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"mensajes_whatsapp": {
+                  Row: {
+                    "autor": string,"conversacion_id": string,"creado_en": string,"direccion": string,"enviado_por": string | null,"id": string,"negocio_id": string,"texto": string,"wa_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "autor": string,"conversacion_id": string,"creado_en"?: string,"direccion": string,"enviado_por"?: string | null,"id"?: string,"negocio_id": string,"texto": string,"wa_id"?: string | null
+                  }
+                  Update: {
+                    "autor"?: string,"conversacion_id"?: string,"creado_en"?: string,"direccion"?: string,"enviado_por"?: string | null,"id"?: string,"negocio_id"?: string,"texto"?: string,"wa_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mensajes_whatsapp_conversacion_id_negocio_id_fkey"
+      columns: ["conversacion_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "conversaciones"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "mensajes_whatsapp_enviado_por_fkey"
+      columns: ["enviado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mensajes_whatsapp_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mensajes_whatsapp_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"modulos": {
                   Row: {
                     "codigo": string,"descripcion": string | null,"fase": string | null,"nombre": string
@@ -451,17 +527,23 @@ isOneToOne: false
                   ]
                 },"negocios": {
                   Row: {
-                    "activo": boolean,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"id": string,"logo_url": string | null,"nombre": string,"razon_social": string | null,"ruc": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
+                    "activo": boolean,"celular_guardia": string | null,"color_primario": string | null,"color_secundario": string | null,"correo": string | null,"creado_en": string,"direccion": string | null,"id": string,"logo_url": string | null,"nombre": string,"perfil_guardia": string | null,"razon_social": string | null,"ruc": string | null,"sitio_url": string | null,"slug": string,"whatsapp": string | null,"zona_horaria": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre": string,"razon_social"?: string | null,"ruc"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"celular_guardia"?: string | null,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre": string,"perfil_guardia"?: string | null,"razon_social"?: string | null,"ruc"?: string | null,"sitio_url"?: string | null,"slug": string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Update: {
-                    "activo"?: boolean,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre"?: string,"razon_social"?: string | null,"ruc"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
+                    "activo"?: boolean,"celular_guardia"?: string | null,"color_primario"?: string | null,"color_secundario"?: string | null,"correo"?: string | null,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre"?: string,"perfil_guardia"?: string | null,"razon_social"?: string | null,"ruc"?: string | null,"sitio_url"?: string | null,"slug"?: string,"whatsapp"?: string | null,"zona_horaria"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "negocios_perfil_guardia_fkey"
+      columns: ["perfil_guardia"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"perfiles": {
                   Row: {
@@ -783,13 +865,19 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "auditar_acceso":
+            "atender_mensaje":
+{ Args: { "p_celular": string,"p_negocio": string,"p_texto": string,"p_wa_id": string }; Returns: Json
+                           },
+"auditar_acceso":
 { Args: { "p_accion": string,"p_usuario": string }; Returns: undefined
                            },
 "avanzar_visita":
 { Args: { "p_etapa": string,"p_visita": string }; Returns: Json
                            },
 "borrar_avisos_vencidos":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"borrar_conversaciones_vencidas":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
 "borrar_datos_vencidos":
@@ -803,6 +891,9 @@ isOneToOne: false
                            },
 "cambiar_rol_usuario":
 { Args: { "p_rol": string,"p_usuario": string }; Returns: undefined
+                           },
+"cerrar_conversacion":
+{ Args: { "p_conv": string }; Returns: undefined
                            },
 "consumir_cuota":
 { Args: { "p_clave": string,"p_limite": number,"p_ventana_segundos": number }; Returns: boolean
@@ -821,6 +912,12 @@ isOneToOne: false
                            },
 "cuota_usada":
 { Args: { "p_clave": string,"p_ventana_segundos": number }; Returns: number
+                           },
+"encolar_saliente":
+{ Args: { "p_autor": string,"p_conv": Omit<Database["public"]['Tables']["conversaciones"]['Row'], Database["public"]['Tables']["conversaciones"]['ComputedFields']>,"p_perfil": string,"p_texto": string }; Returns: string
+                           },
+"es_emergencia":
+{ Args: { "p_texto": string }; Returns: boolean
                            },
 "exigir_gerencia_sobre":
 { Args: { "p_usuario": string }; Returns: {
@@ -887,8 +984,17 @@ isOneToOne: false
 "permitir_recuperacion":
 { Args: { "p_contar": boolean,"p_correo": string,"p_secreto": string }; Returns: boolean
                            },
+"probar_agente":
+{ Args: { "p_celular": string,"p_texto": string }; Returns: Json
+                           },
+"programar_recordatorios":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "recibir_mascota":
 { Args: { "p_cita": string }; Returns: string
+                           },
+"recibir_whatsapp":
+{ Args: { "p_celular": string,"p_slug": string,"p_texto": string,"p_wa_id": string }; Returns: Json
                            },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
@@ -910,13 +1016,22 @@ isOneToOne: false
               "cita_id": string,"inicio": string,"minutos": number,"servicio": string,"total": number
             }[]
                            },
+"responder_conversacion":
+{ Args: { "p_conv": string,"p_texto": string }; Returns: undefined
+                           },
 "revocar_enlaces_carnet":
 { Args: { "p_mascota": string }; Returns: number
+                           },
+"texto_normalizado":
+{ Args: { "p": string }; Returns: string
                            },
 "tomar_avisos":
 { Args: { "p_limite"?: number }; Returns: {
               "canal": string,"datos": Json,"destinatario": string,"id": string,"intentos": number,"tipo": string
             }[]
+                           },
+"tomar_conversacion":
+{ Args: { "p_conv": string }; Returns: undefined
                            },
 "turnos_disponibles":
 { Args: { "p_extras": (string)[],"p_fecha": string,"p_nudos": boolean,"p_secreto": string,"p_servicio": string,"p_slug": string,"p_tamano": string }; Returns: {

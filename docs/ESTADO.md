@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S5 · Carnet y vacunas terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S6 · WhatsApp y recordatorios (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S6 · WhatsApp y recordatorios terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S7 · Cierre (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -116,14 +116,37 @@ Criterio cumplido: un enlace revocado deja de abrir. También dejan de abrir el 
 - Datos de ejemplo: vacunas, pesos y tres visitas pasadas de Nala.
 - Pendiente para después: notas clínicas de consulta (`consultas`) y corregir una vacuna mal cargada.
 
+### S6 · WhatsApp y recordatorios (terminada el 2026-12-25)
+
+Criterio cumplido: una emergencia llega a una persona. Al escribir «emergencia», «veneno», «no respira» y otras palabras:
+
+- el asistente responde con el teléfono y deja de responder;
+- la conversación queda asignada a la guardia;
+- el celular de guardia recibe un aviso, uno solo aunque el cliente insista;
+- el panel muestra una franja roja en todas las pantallas.
+
+Lo prueban `supabase/tests/whatsapp.sql`, el webhook firmado y el navegador.
+
+- Migración `20261225030000_s6_whatsapp_y_recordatorios.sql`:
+  - `conversaciones` y `mensajes_whatsapp` (con `wa_id` único: los reintentos de Meta no duplican). La recepción, la gerencia y la veterinaria las ven; el peluquero no.
+  - `atender_mensaje`: menú (precios y horario desde la base, enlace para reservar, hablar con una persona), BAJA y ALTA para los recordatorios, y la emergencia. Se presenta como asistente automático y nunca da indicaciones médicas.
+  - `recibir_whatsapp` (solo `service_role`), `probar_agente` (simulador con números ficticios), `responder_conversacion` (respeta la ventana de 24 horas), `tomar_conversacion` y `cerrar_conversacion`.
+  - `programar_recordatorios` cada día a las 08:00: vacunas que vencen en 7 días y citas de mañana, una vez cada una.
+  - `negocios.celular_guardia`, `perfil_guardia` y `sitio_url`; `duenos.recordatorios`; nuevos tipos de aviso.
+- Edge Functions:
+  - `whatsapp-webhook`: verificación de Meta (GET) y firma HMAC (POST); entrega cada mensaje a la base y dispara el envío.
+  - `enviar-avisos`: plantillas por tipo (`mascota_lista`, `recordatorio_vacuna`, `recordatorio_cita`, `emergencia_guardia`) y texto libre para las respuestas.
+- `npm run configurar:local` crea `supabase/functions/.env` con secretos locales al azar.
+- Panel: «Mensajes» (bandeja con las emergencias primero, hilo, responder, atender, devolver al asistente) y «Probar el asistente».
+- Para activar WhatsApp de verdad: cuenta de Meta, plantillas aprobadas y los secretos `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` y `NEGOCIO_SLUG` en las funciones.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S6 · WhatsApp y recordatorios**: agente, recordatorios de vacunas y emergencias; una emergencia llega a una persona.
-- Para activar WhatsApp: cuenta de Meta, plantilla `mascota_lista` aprobada y los secretos de `enviar-avisos`.
+- **S7 · Cierre**: pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales; restaurar un respaldo funciona.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).
