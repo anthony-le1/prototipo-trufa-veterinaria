@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -224,6 +224,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-24 | Panel: [acceso](docs/pantallas/06-panel-acceso.png) sobre crema con tarjeta blanca y [usuarios](docs/pantallas/07-panel-usuarios.png) con cabecera vino. Botones y campos en píldora de 44 px; sin animaciones | Primeras pantallas del sistema (S1) |
 | 2026-12-24 | Sitio real en Next.js: [portada](docs/pantallas/08-sitio-portada.jpg) igual al prototipo y [calculadora de cortes](docs/pantallas/09-sitio-cortes.jpg) con precios del panel. Panel de [servicios](docs/pantallas/10-panel-servicios.jpg) y [horario](docs/pantallas/11-panel-horario.jpg). El mosaico de urgencias ya no dice «24 horas» | S2; la urgencia 24 h no está confirmada |
 | 2026-12-25 | [Reserva en línea](docs/pantallas/12-reservar.jpg) con resumen fijo en vino y [confirmación](docs/pantallas/13-reserva-lista.jpg). Panel: [agenda por profesional](docs/pantallas/14-panel-agenda.jpg), [cita nueva](docs/pantallas/15-panel-nueva-cita.jpg) y [ficha de la mascota](docs/pantallas/16-panel-ficha.jpg). Las alergias y notas se marcan en crema | S3 |
+| 2026-12-25 | [Tablero del día](docs/pantallas/17-panel-tablero.jpg): franja crema «por llegar», seis columnas en arena y la de «lista» en rubor | S4 |
 
 ## Arquitectura
 

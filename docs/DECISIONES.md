@@ -29,6 +29,9 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-23 | La reserva web queda «por confirmar»; el dueño se busca por celular y la web nunca cambia su nombre | Recepción confirma por WhatsApp; nadie puede sobrescribir los datos de otra persona escribiendo su número | Propuesta 2026-12-25 |
 | D-24 | Turnos cada 30 minutos, desde 30 minutos después de ahora y hasta 30 días adelante. Límite: 5 reservas por hora por IP y 3 por día por celular | Valores razonables para el prototipo; se ajustan con el cliente | Propuesta 2026-12-25 |
 | D-25 | El peluquero ve solo sus citas y ningún dato del dueño; recepción y gerencia agendan y cancelan (con motivo) | README, Roles: el peluquero necesita sus turnos y las notas de manejo, no el celular | Propuesta 2026-12-25 |
+| D-26 | El tablero se actualiza pidiendo la página al servidor cada 10 segundos, no con Realtime | La sesión vive en cookies httpOnly (como GymOS); con Realtime el navegador necesitaría el token | Propuesta 2026-12-25 |
+| D-27 | La CSP de producción permite atributos `style` (`style-src-attr 'unsafe-inline'`), no bloques `<style>` | `next/image` con `fill`, el comparador y las burbujas los usan; sin esto se rompen en producción | Propuesta 2026-12-25 |
+| D-28 | Sin credenciales de WhatsApp, el aviso queda «simulado» y recepción tiene un enlace para avisar a mano | El flujo se puede mostrar completo sin una cuenta de Meta; al conectarla no cambia nada más | Propuesta 2026-12-25 |
 
 ## Preguntas para el primer cliente
 

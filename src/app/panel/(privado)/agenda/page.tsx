@@ -15,6 +15,8 @@ import {
 import { formatearDinero, NOMBRE_TAMANO, type Tamano } from "@/lib/precios";
 import { createClient } from "@/lib/supabase/server";
 import { enlaceWhatsApp } from "@/lib/web/whatsapp";
+import { NOMBRE_ETAPA, type Etapa } from "@/lib/visitas";
+import { BotonRecibir } from "../tablero/boton-etapa";
 import { AccionesCita } from "./acciones-cita";
 
 export const metadata: Metadata = { title: "Agenda" };
@@ -48,7 +50,7 @@ export default async function AgendaPage({
       supabase
         .from("citas")
         .select(
-          "id, periodo, estado, origen, total, notas, nudos, tamano, profesional_id, motivo_cancelacion, servicios (nombre), mascotas (id, nombre, raza, alergias, notas_manejo, duenos (nombre, celular)), cita_extras (extras (nombre))",
+          "id, periodo, estado, origen, total, notas, nudos, tamano, profesional_id, motivo_cancelacion, servicios (nombre), mascotas (id, nombre, raza, alergias, notas_manejo, duenos (nombre, celular)), cita_extras (extras (nombre)), visitas (etapa)",
         )
         .overlaps("periodo", `[${desde},${hasta})`)
         .order("periodo"),
@@ -229,6 +231,17 @@ export default async function AgendaPage({
                           </a>
                         )}
                       </p>
+                    )}
+                    {c.visitas[0] ? (
+                      <Link href="/panel/tablero" className="text-sm font-semibold underline">
+                        En el tablero: {NOMBRE_ETAPA[c.visitas[0].etapa as Etapa]}
+                      </Link>
+                    ) : (
+                      gestiona &&
+                      fecha === hoyEnEcuador() &&
+                      (estado === "pendiente" || estado === "confirmada") && (
+                        <BotonRecibir cita={c.id} />
+                      )
                     )}
                     <AccionesCita
                       cita={c.id}

@@ -55,6 +55,38 @@ isOneToOne: false
       referencedColumns: ["id","negocio_id"]
     }
                   ]
+                },"avisos": {
+                  Row: {
+                    "actualizado_en": string,"canal": string,"clave_unica": string,"creado_en": string,"datos": NonNullable<Json>,"destinatario": string,"enviado_en": string | null,"estado": string,"id": string,"intentos": number,"negocio_id": string,"tipo": string,"ultimo_error": string | null,"visita_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"canal": string,"clave_unica": string,"creado_en"?: string,"datos"?: NonNullable<Json>,"destinatario": string,"enviado_en"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id": string,"tipo": string,"ultimo_error"?: string | null,"visita_id"?: string | null
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"canal"?: string,"clave_unica"?: string,"creado_en"?: string,"datos"?: NonNullable<Json>,"destinatario"?: string,"enviado_en"?: string | null,"estado"?: string,"id"?: string,"intentos"?: number,"negocio_id"?: string,"tipo"?: string,"ultimo_error"?: string | null,"visita_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "avisos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "avisos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "avisos_visita_id_negocio_id_fkey"
+      columns: ["visita_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "visitas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"cita_extras": {
                   Row: {
                     "cita_id": string,"extra_id": string,"id": string,"minutos": number,"negocio_id": string,"precio": number
@@ -509,6 +541,76 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"visita_eventos": {
+                  Row: {
+                    "creado_en": string,"creado_por": string | null,"etapa": string,"id": string,"negocio_id": string,"visita_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por"?: string | null,"etapa": string,"id"?: string,"negocio_id": string,"visita_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string | null,"etapa"?: string,"id"?: string,"negocio_id"?: string,"visita_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visita_eventos_creado_por_fkey"
+      columns: ["creado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visita_eventos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visita_eventos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visita_eventos_visita_id_negocio_id_fkey"
+      columns: ["visita_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "visitas"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"visitas": {
+                  Row: {
+                    "actualizado_en": string,"cita_id": string,"creado_en": string,"etapa": string,"id": string,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"cita_id": string,"creado_en"?: string,"etapa"?: string,"id"?: string,"negocio_id": string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"cita_id"?: string,"creado_en"?: string,"etapa"?: string,"id"?: string,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visitas_cita_id_negocio_id_fkey"
+      columns: ["cita_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "citas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "visitas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visitas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -563,6 +665,12 @@ isOneToOne: false
           Functions: {
             "auditar_acceso":
 { Args: { "p_accion": string,"p_usuario": string }; Returns: undefined
+                           },
+"avanzar_visita":
+{ Args: { "p_etapa": string,"p_visita": string }; Returns: Json
+                           },
+"borrar_avisos_vencidos":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "borrar_datos_vencidos":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -629,8 +737,14 @@ isOneToOne: false
 "limpiar_intentos_login":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
+"llamar_enviar_avisos":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "login_bloqueado":
 { Args: { "p_correo": string,"p_secreto": string }; Returns: string
+                           },
+"marcar_aviso":
+{ Args: { "p_aviso": string,"p_error"?: string,"p_estado": string }; Returns: undefined
                            },
 "mi_negocio":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -641,11 +755,17 @@ isOneToOne: false
 "mi_rol":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"orden_etapa":
+{ Args: { "p_etapa": string }; Returns: number
+                           },
 "permitir_ingreso":
 { Args: { "p_contar": boolean,"p_ip": string,"p_secreto": string }; Returns: boolean
                            },
 "permitir_recuperacion":
 { Args: { "p_contar": boolean,"p_correo": string,"p_secreto": string }; Returns: boolean
+                           },
+"recibir_mascota":
+{ Args: { "p_cita": string }; Returns: string
                            },
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
@@ -659,6 +779,11 @@ isOneToOne: false
 "reservar_turno_web":
 { Args: { "p_celular": string,"p_extras": (string)[],"p_inicio": string,"p_ip": string,"p_mascota": string,"p_nombre": string,"p_nudos": boolean,"p_raza": string,"p_secreto": string,"p_servicio": string,"p_slug": string,"p_tamano": string,"p_version_aviso": string }; Returns: {
               "cita_id": string,"inicio": string,"minutos": number,"servicio": string,"total": number
+            }[]
+                           },
+"tomar_avisos":
+{ Args: { "p_limite"?: number }; Returns: {
+              "canal": string,"datos": Json,"destinatario": string,"id": string,"intentos": number,"tipo": string
             }[]
                            },
 "turnos_disponibles":

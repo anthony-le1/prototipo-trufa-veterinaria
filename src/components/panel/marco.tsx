@@ -19,6 +19,7 @@ export function Marco({
 }) {
   const enlaces: Enlace[] = [
     { href: "/panel", texto: "Inicio" },
+    { href: "/panel/tablero", texto: "Tablero" },
     { href: "/panel/agenda", texto: "Agenda" },
     { href: "/panel/mascotas", texto: "Mascotas" },
     { href: "/panel/servicios", texto: "Servicios" },

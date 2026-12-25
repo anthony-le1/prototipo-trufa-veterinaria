@@ -37,6 +37,10 @@ const MENSAJES: Record<string, string> = {
   cita_cerrada: "Esa cita ya está cerrada y no se puede cambiar.",
   falta_motivo: "Escribe el motivo de la cancelación.",
   sin_permiso: "Tu rol no permite hacer esto.",
+  ya_recibida: "Esa mascota ya fue recibida.",
+  etapa_hacia_atras: "La visita ya pasó por esa etapa.",
+  sin_corte: "Ese servicio no incluye corte.",
+  visita_no_encontrada: "No encontramos esa visita.",
 };
 
 export function mensajeCita(error: { message?: string } | null | undefined) {

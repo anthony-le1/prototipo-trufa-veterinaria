@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S3 · Agenda y mascotas terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S4 · Tablero del día (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S4 · Tablero del día terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S5 · Carnet y vacunas (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -84,13 +84,33 @@ Criterio cumplido: dos reservas **simultáneas** del mismo turno (dos peticiones
 - Probado en el navegador: reserva web, confirmación y cancelación, cita desde el panel ($40 y 1 h 55 min para un caniche mediano), ficha y alta de mascota.
 - Nota local: si `npm run dev` falla con el código `0xc0000142` (Turbopack no logra abrir un proceso), arráncalo desde PowerShell en lugar de Git Bash.
 
+### S4 · Tablero del día (terminada el 2026-12-25)
+
+Criterio cumplido: el aviso «ya está lista» se envía una sola vez. Tres llamadas simultáneas a `enviar-avisos` dejaron un solo envío con un intento; marcar «lista» dos veces o insertar la misma clave también deja un solo aviso (`supabase/tests/tablero.sql`).
+
+- Migración `20261225010000_s4_tablero_y_avisos.sql`:
+  - `visitas` (una por cita), `visita_eventos` (solo se agrega: disparadores bloquean editar, borrar y vaciar) y `avisos` (cola con `clave_unica`).
+  - `recibir_mascota`, `avanzar_visita` (solo hacia adelante; el baño no pasa por corte; el peluquero mueve las suyas y no entrega; al entregar, la cita queda atendida).
+  - `tomar_avisos` (con `skip locked`) y `marcar_aviso`, solo para `service_role`.
+  - pg_cron: `enviar-avisos` cada minuto con `pg_net` (lee la dirección y la clave de Vault) y `limpieza-avisos` a los 90 días.
+- Edge Function `supabase/functions/enviar-avisos`: plantilla de WhatsApp Cloud API si existen `WHATSAPP_TOKEN` y `WHATSAPP_PHONE_NUMBER_ID`; si no, «simulado» (D-28). Registra solo ids y códigos.
+- `npm run configurar:local` también guarda en Vault `url_funciones` y `clave_servicio`.
+- Panel:
+  - `/panel/tablero`: por llegar, seis columnas por etapa, alertas de manejo, estado del aviso y enlace para avisar a mano. Se actualiza cada 10 segundos (D-26).
+  - La agenda tiene el botón «Recibir» y muestra la etapa.
+  - El panel llama a `enviar-avisos` al marcar «lista»; pg_cron reintenta si falla.
+- CSP: `style-src-attr 'unsafe-inline'` para que las imágenes y el comparador funcionen en producción (D-27).
+- Probado en el navegador: recibir, baño, secado, lista con aviso inmediato y entrega. Probado también el envío por pg_cron de punta a punta.
+- Nota local: si agregas una Edge Function nueva, reinicia Supabase (`npx supabase stop` y `start`) para que la cargue.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S4 · Tablero del día**: etapas en vivo de cada visita y aviso «ya está lista», enviado una sola vez.
+- **S5 · Carnet y vacunas**: enlace seguro de solo lectura, vacunas, peso y visitas; un enlace revocado deja de abrir.
+- Para activar WhatsApp: cuenta de Meta, plantilla `mascota_lista` aprobada y los secretos de `enviar-avisos`.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).

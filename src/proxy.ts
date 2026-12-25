@@ -16,6 +16,8 @@ function construirCsp(nonce: string) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
     `style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
+    // Atributos style (next/image con fill, comparador, burbujas). No permite <style> ni scripts (D-27)
+    "style-src-attr 'unsafe-inline'",
     `img-src 'self' data: blob: ${supabaseUrl}`,
     "font-src 'self'",
     `connect-src 'self' ${supabaseUrl}`,

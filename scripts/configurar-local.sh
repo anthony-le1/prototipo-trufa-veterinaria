@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Deja el entorno local listo después de `npx supabase db reset`: guarda en Vault el secreto del
-# servidor (D-17) y, si no existe, lo genera en .env.local. No muestra el valor.
+# servidor (D-17) y, si no existe, lo genera en .env.local. También guarda la dirección de las
+# Edge Functions y la clave de servicio, para que pg_cron llame a enviar-avisos (S4).
+# No muestra ningún valor.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -29,3 +31,24 @@ select case
 end;
 SQL
 echo "Secreto del servidor configurado en la base local"
+
+# Dentro de la red de Docker, la base llega a las funciones por el contenedor de Kong
+proyecto="${contenedor#supabase_db_}"
+url_funciones="http://supabase_kong_${proyecto}:8000/functions/v1"
+clave_servicio="$(npx supabase status -o env 2>/dev/null | sed -n 's/^SERVICE_ROLE_KEY="\(.*\)"$/\1/p' | tr -d '\r')"
+[[ "$clave_servicio" =~ ^[A-Za-z0-9._-]{20,}$ ]] ||
+  { echo "No pude leer la clave de servicio de Supabase local" >&2; exit 1; }
+
+docker exec -i "$contenedor" psql -U postgres -qAt -v ON_ERROR_STOP=1 >/dev/null <<SQL
+select case
+  when exists (select 1 from vault.secrets where name = 'url_funciones')
+  then vault.update_secret((select id from vault.secrets where name = 'url_funciones'), '$url_funciones')::text
+  else vault.create_secret('$url_funciones', 'url_funciones')::text
+end;
+select case
+  when exists (select 1 from vault.secrets where name = 'clave_servicio')
+  then vault.update_secret((select id from vault.secrets where name = 'clave_servicio'), '$clave_servicio')::text
+  else vault.create_secret('$clave_servicio', 'clave_servicio')::text
+end;
+SQL
+echo "Avisos: pg_cron ya puede llamar a enviar-avisos"

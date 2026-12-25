@@ -101,6 +101,7 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Contactos que no compraron | 12 meses |
 | Clientes sin actividad | 24 meses; luego se anonimizan |
 | Conversaciones de WhatsApp | 12 meses |
+| Avisos enviados (celular y nombre de pila del dueño, nombre de la mascota) | 90 días; tarea `limpieza-avisos` (S4) |
 | IP en la auditoría | 90 días |
 | IP para limitar abusos | 7 días |
 | Correo en los intentos de acceso fallidos | 1 día sin bloqueo vigente |
@@ -115,7 +116,7 @@ Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los
 |---|---|---|---|
 | Supabase | Base de datos, sesión y archivos | Todos los del sistema | Previsto |
 | Vercel | Alojamiento web | IP y solicitudes | Previsto |
-| Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Previsto |
+| Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Código del aviso «ya está lista» listo en `enviar-avisos`; apagado hasta tener cuenta y plantilla aprobada |
 | Resend | Correo | Correo y contenido del aviso | Previsto |
 | Cloudflare | Turnstile en el acceso y la recuperación, con `@marsidev/react-turnstile` | IP y señales del navegador | En uso en local con la clave de prueba |
 | Proveedor de IA | Respuestas del agente | Solo el texto necesario, sin identificadores | **No activo** |

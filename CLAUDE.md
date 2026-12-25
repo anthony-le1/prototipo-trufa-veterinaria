@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-**S0 a S3 terminadas** (2026-12-25). Anthony pidió seguir con las fases siguientes. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
+**S0 a S4 terminadas** (2026-12-25). Anthony pidió seguir con las fases siguientes. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
 
 ## Qué leer
 

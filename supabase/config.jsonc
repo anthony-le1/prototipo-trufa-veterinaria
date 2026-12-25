@@ -484,6 +484,10 @@
     // Solo gerencia con dos pasos; la función lo vuelve a comprobar con mi_rol()
     "invitar-usuario": {
       "verify_jwt": true
+    },
+    // pg_cron (clave de servicio) o el equipo con sesión; la función lo vuelve a comprobar
+    "enviar-avisos": {
+      "verify_jwt": true
     }
   },
 
