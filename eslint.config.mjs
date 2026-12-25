@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // El prototipo estático es solo referencia visual
     "docs/prototipo/**",
+    // Animación heredada del prototipo, minificada
+    "src/components/sitio/crear-nala.js",
   ]),
 ]);
 

@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S1 · Acceso cerrada; S2 espera a que Anthony la pida (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S2 · Sitio y servicios terminada en local, sin commit; S3 espera a que Anthony la pida (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -34,12 +34,42 @@
 - Pruebas: `supabase/tests/acceso.sql` y `auditoria.sql`, más `seguridad.sql` actualizado. `npm run test:bd`, lint, formato y build pasan.
 - Probado en el navegador: login de recepción y gerencia, activación de TOTP, invitación con correo, activación de la cuenta invitada, desactivación, bloqueo tras 3 intentos y cierre de sesión.
 
+### S2 · Sitio y servicios (terminada el 2026-12-24, sin commit)
+
+Criterio cumplido: gerencia cambió el precio del baño en el panel y la web mostró el nuevo de inmediato.
+
+- Migración `20261224030000_s2_servicios_y_horario.sql`:
+  - Tablas `servicios` (tipo baño, corte o consulta, con recargo por nudos), `servicio_tamanos`, `extras`, `horario_atencion` y `excepciones_horario`.
+  - RLS: todo el equipo lee, solo gerencia crea y edita, nada se borra (se desactiva).
+  - Disparador `auditar_configuracion()`: guarda cada cambio de precio y horario con su valor anterior y el nuevo.
+  - Vistas públicas `web_negocios`, `web_servicios`, `web_extras`, `web_horario` y `web_excepciones` para `anon`, con solo lo activo y visible.
+- Seed con servicios, precios y horario **de ejemplo** sacados del prototipo (D-20).
+- Sitio público en `/` (`src/app/(sitio)/`):
+  - Portada con Nala animada (`src/components/sitio/crear-nala.js`, la misma del prototipo) y botones con precio.
+  - Comparador antes y después, mosaicos, tabla de precios por tamaño y calculadora de cortes con mensaje de WhatsApp.
+  - Horario resumido y feriados próximos.
+  - Fotos en `public/img/`.
+- Panel:
+  - `/panel/servicios`: servicios, recargos por tamaño, extras, foto y visibilidad.
+  - `/panel/horario`: semana y días especiales.
+  - Gerencia edita; los demás roles solo leen. Ambas pantallas están en el menú.
+- Lógica compartida:
+  - `src/lib/precios.ts` y `src/lib/horario.ts`.
+  - `src/lib/web/datos.ts` lee las vistas con la clave pública. El negocio sale de `NEGOCIO_SLUG`; si falta, usa `trufa-demo`.
+  - Validaciones en `src/lib/schemas/servicios.ts` y `horario.ts`.
+- Pruebas: `supabase/tests/servicios.sql` cubre permisos por rol, aislamiento entre negocios, auditoría, vistas públicas y reglas de datos. `npm run test:bd`, lint, formato y build pasan.
+- Probado en el navegador:
+  - portada en escritorio y celular;
+  - calculadora: Caniche grande con nudos y uñas da $58 y 2 h 45 min;
+  - cambio de precio y de horario desde el panel, reflejado en la web y en la auditoría.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S2 · Sitio y servicios** (cuando Anthony lo pida): servicios, precios por tamaño, horario y vistas `web_*`. Antes, responder las preguntas para el primer cliente de `docs/DECISIONES.md`.
+- **S3 · Agenda y mascotas** (cuando Anthony lo pida): reserva en línea con la duración calculada por la base (los precios y el horario de S2 ya existen).
+- Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).

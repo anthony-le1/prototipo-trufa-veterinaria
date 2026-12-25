@@ -23,6 +23,8 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-17 | Los contadores de acceso exigen un secreto del servidor guardado en Vault | Sin él, cualquiera con la clave pública podría bloquear la cuenta de otra persona | Aprobada 2026-12-24 |
 | D-18 | Solo gerencia está obligada a usar dos pasos | Es el rol con acceso a usuarios, precios y reportes; recepción y profesionales entran rápido en el local. Se puede extender a veterinaria si sus consultas lo justifican | Aprobada 2026-12-24 |
 | D-19 | Invitar, cambiar rol y desactivar se hacen solo con funciones; al desactivar se cierran las sesiones | Cada cambio de permisos queda auditado y nadie se cambia su propio rol | Aprobada 2026-12-24 |
+| D-20 | S2 usa datos de ejemplo: precios del prototipo, recargo de mediano +$6/+15 min y grande +$12/+30 min, lunes a viernes de 09:00 a 18:00, sábado de 09:00 a 14:00 y domingo cerrado. La web no anuncia «urgencias 24 horas»: invita a escribir por WhatsApp | Es un prototipo; gerencia cambia todo desde el panel cuando el cliente responda | Aprobada 2026-12-24 (Anthony: «usa datos de ejemplo razonables») |
+| D-21 | Un despliegue sirve el sitio de un solo negocio, elegido con `NEGOCIO_SLUG` | El sitio público no tiene sesión; el negocio no puede salir de un dato del navegador | Propuesta 2026-12-24 |
 
 ## Preguntas para el primer cliente
 

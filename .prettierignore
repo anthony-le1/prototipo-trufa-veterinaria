@@ -11,3 +11,4 @@ docs
 public
 *.md
 
+src/components/sitio/crear-nala.js

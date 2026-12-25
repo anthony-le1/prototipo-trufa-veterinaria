@@ -42,6 +42,12 @@ isOneToOne: false
       referencedRelation: "negocios"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "auditoria_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "auditoria_usuario_id_negocio_id_fkey"
       columns: ["usuario_id","negocio_id"]
 isOneToOne: false
@@ -66,6 +72,90 @@ isOneToOne: false
       columns: ["negocio_id"]
 isOneToOne: false
       referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consentimientos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"excepciones_horario": {
+                  Row: {
+                    "abre": string | null,"activo": boolean,"cerrado": boolean,"cierra": string | null,"fecha": string,"id": string,"motivo": string,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abre"?: string | null,"activo"?: boolean,"cerrado"?: boolean,"cierra"?: string | null,"fecha": string,"id"?: string,"motivo": string,"negocio_id": string
+                  }
+                  Update: {
+                    "abre"?: string | null,"activo"?: boolean,"cerrado"?: boolean,"cierra"?: string | null,"fecha"?: string,"id"?: string,"motivo"?: string,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "excepciones_horario_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "excepciones_horario_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"extras": {
+                  Row: {
+                    "activo": boolean,"id": string,"minutos": number,"negocio_id": string,"nombre": string,"orden": number,"precio": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"id"?: string,"minutos"?: number,"negocio_id": string,"nombre": string,"orden"?: number,"precio": number
+                  }
+                  Update: {
+                    "activo"?: boolean,"id"?: string,"minutos"?: number,"negocio_id"?: string,"nombre"?: string,"orden"?: number,"precio"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "extras_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "extras_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"horario_atencion": {
+                  Row: {
+                    "abre": string | null,"cerrado": boolean,"cierra": string | null,"dia_semana": number,"negocio_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "abre"?: string | null,"cerrado"?: boolean,"cierra"?: string | null,"dia_semana": number,"negocio_id": string
+                  }
+                  Update: {
+                    "abre"?: string | null,"cerrado"?: boolean,"cierra"?: string | null,"dia_semana"?: number,"negocio_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "horario_atencion_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "horario_atencion_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
       referencedColumns: ["id"]
     }
                   ]
@@ -135,6 +225,12 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "negocios"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "negocio_modulos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
     }
                   ]
                 },"negocios": {
@@ -169,12 +265,122 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "negocios"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "perfiles_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"servicio_tamanos": {
+                  Row: {
+                    "id": string,"minutos_extra": number,"negocio_id": string,"recargo": number,"servicio_id": string,"tamano": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"minutos_extra"?: number,"negocio_id": string,"recargo"?: number,"servicio_id": string,"tamano": string
+                  }
+                  Update: {
+                    "id"?: string,"minutos_extra"?: number,"negocio_id"?: string,"recargo"?: number,"servicio_id"?: string,"tamano"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "servicio_tamanos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "servicio_tamanos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "servicio_tamanos_servicio_id_negocio_id_fkey"
+      columns: ["servicio_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "servicios"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
+                },"servicios": {
+                  Row: {
+                    "activo": boolean,"creado_en": string,"descripcion": string | null,"duracion_min": number,"en_portada": boolean,"id": string,"imagen": string | null,"minutos_nudos": number,"negocio_id": string,"nombre": string,"orden": number,"precio_base": number,"recargo_nudos": number,"tipo": string,"visible_en_web": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"duracion_min": number,"en_portada"?: boolean,"id"?: string,"imagen"?: string | null,"minutos_nudos"?: number,"negocio_id": string,"nombre": string,"orden"?: number,"precio_base": number,"recargo_nudos"?: number,"tipo": string,"visible_en_web"?: boolean
+                  }
+                  Update: {
+                    "activo"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"duracion_min"?: number,"en_portada"?: boolean,"id"?: string,"imagen"?: string | null,"minutos_nudos"?: number,"negocio_id"?: string,"nombre"?: string,"orden"?: number,"precio_base"?: number,"recargo_nudos"?: number,"tipo"?: string,"visible_en_web"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "servicios_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "servicios_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
     }
                   ]
                 }
           }
           Views: {
-            [_ in never]: never
+            "web_excepciones": {
+                  Row: {
+                    "abre": string | null,"cerrado": boolean,"cierra": string | null,"fecha": string,"motivo": string,"negocio_slug": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_extras": {
+                  Row: {
+                    "id": string,"minutos": number,"negocio_slug": string,"nombre": string,"orden": number,"precio": number
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_horario": {
+                  Row: {
+                    "abre": string | null,"cerrado": boolean,"cierra": string | null,"dia_semana": number,"negocio_slug": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                },"web_negocios": {
+                  Row: {
+                    "correo": string | null,"direccion": string | null,"id": string,"nombre": string,"slug": string,"whatsapp": string | null,"zona_horaria": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "correo"?: string | null,"direccion"?: string | null,"id"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null,"zona_horaria"?: string | null
+                         }
+                        Update: {
+                           "correo"?: string | null,"direccion"?: string | null,"id"?: string | null,"nombre"?: string | null,"slug"?: string | null,"whatsapp"?: string | null,"zona_horaria"?: string | null
+                         }
+                        Relationships: [
+                    
+                  ]
+                },"web_servicios": {
+                  Row: {
+                    "descripcion": string | null,"duracion_min": number,"en_portada": boolean,"id": string,"imagen": string | null,"minutos_nudos": number,"negocio_slug": string,"nombre": string,"orden": number,"precio_base": number,"recargo_nudos": number,"tamanos": NonNullable<Json>,"tipo": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
+                }
           }
           Functions: {
             "auditar_acceso":

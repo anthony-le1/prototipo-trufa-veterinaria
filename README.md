@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios terminada en local · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -222,6 +222,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-24 | Se documenta el diseño del prototipo | Punto de partida |
 | 2026-12-24 | Portada en tableta: [dos columnas en horizontal](docs/pantallas/tableta.jpg) y Nala más abajo en vertical | En tableta, los botones de la portada quedaban sobre el perro |
 | 2026-12-24 | Panel: [acceso](docs/pantallas/06-panel-acceso.png) sobre crema con tarjeta blanca y [usuarios](docs/pantallas/07-panel-usuarios.png) con cabecera vino. Botones y campos en píldora de 44 px; sin animaciones | Primeras pantallas del sistema (S1) |
+| 2026-12-24 | Sitio real en Next.js: [portada](docs/pantallas/08-sitio-portada.jpg) igual al prototipo y [calculadora de cortes](docs/pantallas/09-sitio-cortes.jpg) con precios del panel. Panel de [servicios](docs/pantallas/10-panel-servicios.jpg) y [horario](docs/pantallas/11-panel-horario.jpg). El mosaico de urgencias ya no dice «24 horas» | S2; la urgencia 24 h no está confirmada |
 
 ## Arquitectura
 

@@ -44,3 +44,48 @@ begin
     values (u.id, '11111111-1111-1111-1111-111111111111', u.nombre, u.rol || '@trufa-demo.test', u.rol);
   end loop;
 end $$;
+
+-- Servicios, precios y horario de EJEMPLO (sacados del prototipo; se confirman con el cliente).
+-- Recargo por tamaño: mediano +$6 y +15 min, grande +$12 y +30 min. La consulta no tiene recargo.
+do $$
+declare
+  v_neg uuid := '11111111-1111-1111-1111-111111111111';
+  s record;
+  v_id uuid;
+begin
+  for s in
+    select * from (values
+      ('Baño', 'bano', 'Champú suave, secado y perfume.', 18, 60, 0, 0, 'tinas', true, 1),
+      ('Baño y corte', 'corte', 'Baño completo y corte a tijera o máquina.', 28, 90, 8, 25, 'salon', true, 2),
+      ('Consulta', 'consulta', 'Revisión general con veterinaria.', 25, 30, 0, 0, 'revision', true, 3),
+      ('Caniche clásico', 'corte', 'Copete alto, hocico limpio y orejas largas.', 34, 100, 8, 25, 'caniche', false, 4),
+      ('Redondo', 'corte', 'Cabeza en globo, ideal para bichón.', 32, 90, 8, 25, 'bichon', false, 5),
+      ('Cachorro', 'corte', 'Todo a un mismo largo, fácil de cepillar.', 28, 75, 8, 25, 'cachorro', false, 6)
+    ) as t (nombre, tipo, descripcion, precio, minutos, rec_nudos, min_nudos, imagen, portada, orden)
+  loop
+    insert into servicios (negocio_id, nombre, tipo, descripcion, precio_base, duracion_min,
+      recargo_nudos, minutos_nudos, imagen, en_portada, orden)
+    values (v_neg, s.nombre, s.tipo, s.descripcion, s.precio, s.minutos,
+      s.rec_nudos, s.min_nudos, s.imagen, s.portada, s.orden)
+    returning id into v_id;
+
+    insert into servicio_tamanos (negocio_id, servicio_id, tamano, recargo, minutos_extra)
+    select v_neg, v_id, t.tamano,
+      case when s.tipo = 'consulta' then 0 else t.recargo end,
+      case when s.tipo = 'consulta' then 0 else t.minutos end
+    from (values ('pequeno', 0, 0), ('mediano', 6, 15), ('grande', 12, 30)) as t (tamano, recargo, minutos);
+  end loop;
+
+  insert into extras (negocio_id, nombre, precio, minutos, orden) values
+    (v_neg, 'Uñas', 4, 10, 1), (v_neg, 'Oídos', 3, 5, 2), (v_neg, 'Dientes', 6, 10, 3);
+
+  -- Lunes a viernes 09:00 a 18:00, sábado 09:00 a 14:00, domingo cerrado
+  insert into horario_atencion (negocio_id, dia_semana, cerrado, abre, cierra)
+  select v_neg, d, d = 7,
+    case when d < 7 then time '09:00' end,
+    case when d < 6 then time '18:00' when d = 6 then time '14:00' end
+  from generate_series(1, 7) d;
+
+  insert into excepciones_horario (negocio_id, fecha, motivo) values
+    (v_neg, '2026-12-25', 'Navidad'), (v_neg, '2027-01-01', 'Año Nuevo');
+end $$;
