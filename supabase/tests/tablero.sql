@@ -18,7 +18,7 @@ declare
   v_ger_b uuid := gen_random_uuid();
 begin
   select c.id into v_cita_nala from citas c join mascotas m on m.id = c.mascota_id
-  where m.nombre = 'Nala' and c.negocio_id = v_neg;
+  where m.nombre = 'Nala' and c.negocio_id = v_neg and c.estado <> 'atendida';
   select c.id into v_cita_copete from citas c join mascotas m on m.id = c.mascota_id
   where m.nombre = 'Copete' and c.negocio_id = v_neg;
 

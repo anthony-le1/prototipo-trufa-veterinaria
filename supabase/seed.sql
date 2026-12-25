@@ -143,3 +143,41 @@ begin
     where s.negocio_id = v_neg and s.nombre = c.servicio and m.id = c.mascota;
   end loop;
 end $$;
+
+-- S5: historial FICTICIO de Nala para mostrar el carnet: visitas pasadas, vacunas y pesos.
+-- El enlace del carnet no va aquí: se crea desde la ficha y el token se muestra una sola vez.
+do $$
+declare
+  v_neg uuid := '11111111-1111-1111-1111-111111111111';
+  v_hoy date := (now() at time zone 'America/Guayaquil')::date;
+  v_nala uuid := (select id from mascotas where negocio_id = v_neg and nombre = 'Nala');
+  v_vet uuid := (select id from profesionales where negocio_id = v_neg and tipo = 'veterinario' limit 1);
+  v_pelu uuid := (select id from profesionales where negocio_id = v_neg and nombre = 'Peluquero Demo');
+  c record;
+  v_cot record;
+begin
+  for c in
+    select * from (values ('Consulta', v_vet, -34), ('Baño', v_pelu, -62), ('Baño y corte', v_pelu, -95))
+      as t (servicio, profesional, dia)
+  loop
+    select * into v_cot from cotizar_cita(v_neg,
+      (select id from servicios where negocio_id = v_neg and nombre = c.servicio), 'pequeno', false, '{}');
+    insert into citas (negocio_id, mascota_id, profesional_id, servicio_id, tamano, nudos, periodo,
+      precio_servicio, total, estado, origen)
+    select v_neg, v_nala, c.profesional, s.id, 'pequeno', false,
+      tstzrange(((v_hoy + c.dia) + time '10:00') at time zone 'America/Guayaquil',
+                ((v_hoy + c.dia) + time '10:00') at time zone 'America/Guayaquil' + make_interval(mins => v_cot.minutos)),
+      v_cot.precio_servicio, v_cot.total, 'atendida', 'panel'
+    from servicios s where s.negocio_id = v_neg and s.nombre = c.servicio;
+  end loop;
+
+  insert into vacunas (negocio_id, mascota_id, tipo, nombre, aplicada_en, proxima_en, lote, veterinario_id) values
+    (v_neg, v_nala, 'vacuna', 'Séxtuple', v_hoy - 347, v_hoy + 18, 'SX-2026-01', v_vet),
+    (v_neg, v_nala, 'vacuna', 'Antirrábica', v_hoy - 173, v_hoy + 192, 'AR-2026-07', v_vet),
+    (v_neg, v_nala, 'vacuna', 'Tos de las perreras', v_hoy - 225, v_hoy + 140, null, v_vet),
+    (v_neg, v_nala, 'desparasitacion', 'Desparasitación', v_hoy - 43, v_hoy + 47, null, v_vet);
+
+  insert into pesos (negocio_id, mascota_id, kg, registrado_en)
+  select v_neg, v_nala, kg, v_hoy - dias
+  from (values (5.8, 150), (5.9, 120), (6.1, 95), (6.2, 62), (6.3, 34), (6.4, 0)) as t (kg, dias);
+end $$;

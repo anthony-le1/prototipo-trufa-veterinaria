@@ -227,6 +227,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"enlaces_carnet": {
+                  Row: {
+                    "creado_en": string,"creado_por": string | null,"id": string,"mascota_id": string,"negocio_id": string,"revocado_en": string | null,"token_hash": string,"ultimo_uso_en": string | null,"usos": number,"vence_en": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por"?: string | null,"id"?: string,"mascota_id": string,"negocio_id": string,"revocado_en"?: string | null,"token_hash": string,"ultimo_uso_en"?: string | null,"usos"?: number,"vence_en": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string | null,"id"?: string,"mascota_id"?: string,"negocio_id"?: string,"revocado_en"?: string | null,"token_hash"?: string,"ultimo_uso_en"?: string | null,"usos"?: number,"vence_en"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "enlaces_carnet_creado_por_fkey"
+      columns: ["creado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "enlaces_carnet_mascota_id_negocio_id_fkey"
+      columns: ["mascota_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mascotas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "enlaces_carnet_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "enlaces_carnet_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"excepciones_horario": {
                   Row: {
                     "abre": string | null,"activo": boolean,"cerrado": boolean,"cierra": string | null,"fecha": string,"id": string,"motivo": string,"negocio_id": string
@@ -451,6 +489,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pesos": {
+                  Row: {
+                    "creado_en": string,"creado_por": string | null,"id": string,"kg": number,"mascota_id": string,"negocio_id": string,"registrado_en": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"creado_por"?: string | null,"id"?: string,"kg": number,"mascota_id": string,"negocio_id": string,"registrado_en"?: string
+                  }
+                  Update: {
+                    "creado_en"?: string,"creado_por"?: string | null,"id"?: string,"kg"?: number,"mascota_id"?: string,"negocio_id"?: string,"registrado_en"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pesos_creado_por_fkey"
+      columns: ["creado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pesos_mascota_id_negocio_id_fkey"
+      columns: ["mascota_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mascotas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "pesos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pesos_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profesionales": {
                   Row: {
                     "activo": boolean,"id": string,"negocio_id": string,"nombre": string,"orden": number,"perfil_id": string | null,"tipo": string
@@ -539,6 +615,50 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "web_negocios"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"vacunas": {
+                  Row: {
+                    "aplicada_en": string,"creado_en": string,"creado_por": string | null,"id": string,"lote": string | null,"mascota_id": string,"negocio_id": string,"nombre": string,"proxima_en": string | null,"tipo": string,"veterinario_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aplicada_en": string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id": string,"negocio_id": string,"nombre": string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
+                  }
+                  Update: {
+                    "aplicada_en"?: string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id"?: string,"negocio_id"?: string,"nombre"?: string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vacunas_creado_por_fkey"
+      columns: ["creado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vacunas_mascota_id_negocio_id_fkey"
+      columns: ["mascota_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mascotas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "vacunas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vacunas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vacunas_veterinario_id_negocio_id_fkey"
+      columns: ["veterinario_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "profesionales"
+      referencedColumns: ["id","negocio_id"]
     }
                   ]
                 },"visita_eventos": {
@@ -693,6 +813,9 @@ isOneToOne: false
 "crear_cita":
 { Args: { "p_creado_por": string,"p_estado": string,"p_extras": (string)[],"p_inicio": string,"p_mascota": string,"p_negocio": string,"p_notas": string,"p_nudos": boolean,"p_origen": string,"p_profesional": string,"p_servicio": string,"p_tamano": string }; Returns: string
                            },
+"crear_enlace_carnet":
+{ Args: { "p_dias"?: number,"p_mascota": string }; Returns: string
+                           },
 "crear_perfil_invitado":
 { Args: { "p_nombre": string,"p_rol": string,"p_usuario": string }; Returns: undefined
                            },
@@ -773,6 +896,12 @@ isOneToOne: false
 "registrar_intento_login_fallido":
 { Args: { "p_correo": string,"p_secreto": string }; Returns: string
                            },
+"registrar_peso":
+{ Args: { "p_fecha": string,"p_kg": number,"p_mascota": string }; Returns: string
+                           },
+"registrar_vacuna":
+{ Args: { "p_aplicada": string,"p_lote"?: string,"p_mascota": string,"p_nombre": string,"p_proxima"?: string,"p_tipo": string }; Returns: string
+                           },
 "reservar_turno_panel":
 { Args: { "p_extras": (string)[],"p_inicio": string,"p_mascota": string,"p_notas"?: string,"p_nudos": boolean,"p_profesional"?: string,"p_servicio": string }; Returns: string
                            },
@@ -780,6 +909,9 @@ isOneToOne: false
 { Args: { "p_celular": string,"p_extras": (string)[],"p_inicio": string,"p_ip": string,"p_mascota": string,"p_nombre": string,"p_nudos": boolean,"p_raza": string,"p_secreto": string,"p_servicio": string,"p_slug": string,"p_tamano": string,"p_version_aviso": string }; Returns: {
               "cita_id": string,"inicio": string,"minutos": number,"servicio": string,"total": number
             }[]
+                           },
+"revocar_enlaces_carnet":
+{ Args: { "p_mascota": string }; Returns: number
                            },
 "tomar_avisos":
 { Args: { "p_limite"?: number }; Returns: {
@@ -795,6 +927,9 @@ isOneToOne: false
 { Args: { "p_extras": (string)[],"p_fecha": string,"p_nudos": boolean,"p_profesional"?: string,"p_servicio": string,"p_tamano": string }; Returns: {
               "inicio": string,"minutos": number,"profesional": string,"profesional_id": string,"total": number
             }[]
+                           },
+"ver_carnet":
+{ Args: { "p_ip": string,"p_secreto": string,"p_token": string }; Returns: Json
                            }
           }
           Enums: {

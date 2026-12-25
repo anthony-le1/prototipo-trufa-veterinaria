@@ -32,6 +32,8 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-26 | El tablero se actualiza pidiendo la página al servidor cada 10 segundos, no con Realtime | La sesión vive en cookies httpOnly (como GymOS); con Realtime el navegador necesitaría el token | Propuesta 2026-12-25 |
 | D-27 | La CSP de producción permite atributos `style` (`style-src-attr 'unsafe-inline'`), no bloques `<style>` | `next/image` con `fill`, el comparador y las burbujas los usan; sin esto se rompen en producción | Propuesta 2026-12-25 |
 | D-28 | Sin credenciales de WhatsApp, el aviso queda «simulado» y recepción tiene un enlace para avisar a mano | El flujo se puede mostrar completo sin una cuenta de Meta; al conectarla no cambia nada más | Propuesta 2026-12-25 |
+| D-29 | El carnet se abre con un token de 32 bytes en la ruta `/carnet/<token>`, vence al año y crear uno nuevo revoca el anterior | Un solo enlace activo es fácil de explicar al dueño; la base guarda solo el hash y limita 60 aperturas cada 10 minutos por IP | Propuesta 2026-12-25 |
+| D-30 | Registra vacunas la veterinaria o gerencia; el peso lo registra cualquiera del equipo; no se editan (se agrega una nueva) | La vacuna es un acto clínico; el peso se toma también al bañar. Las correcciones quedan para después del prototipo | Propuesta 2026-12-25 |
 
 ## Preguntas para el primer cliente
 

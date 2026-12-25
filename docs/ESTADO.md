@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S4 · Tablero del día terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S5 · Carnet y vacunas (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S5 · Carnet y vacunas terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S6 · WhatsApp y recordatorios (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -103,13 +103,26 @@ Criterio cumplido: el aviso «ya está lista» se envía una sola vez. Tres llam
 - Probado en el navegador: recibir, baño, secado, lista con aviso inmediato y entrega. Probado también el envío por pg_cron de punta a punta.
 - Nota local: si agregas una Edge Function nueva, reinicia Supabase (`npx supabase stop` y `start`) para que la cargue.
 
+### S5 · Carnet y vacunas (terminada el 2026-12-25)
+
+Criterio cumplido: un enlace revocado deja de abrir. También dejan de abrir el enlace vencido y el reemplazado por uno nuevo (`supabase/tests/carnet.sql` y prueba en el navegador).
+
+- Migración `20261225020000_s5_carnet_y_vacunas.sql`:
+  - `vacunas` (con `proxima_en` para los recordatorios de S6), `pesos` y `enlaces_carnet` (solo el hash del token, vencimiento, revocación y conteo de aperturas).
+  - Funciones del panel: `registrar_vacuna` (veterinaria y gerencia), `registrar_peso` (todo el equipo), `crear_enlace_carnet` y `revocar_enlaces_carnet` (recepción, gerencia y veterinaria).
+  - `ver_carnet(secreto, ip, token)`: la única lectura pública. Devuelve mascota, vacunas, pesos y visitas, nunca datos del dueño.
+- Panel: la ficha de la mascota tiene vacunas con su estado, gráfico de peso, formularios y la sección «Carnet para el dueño». El token se muestra una sola vez.
+- Sitio: `/carnet/<token>` con el diseño del prototipo, sin indexar y sin enviar el enlace en `Referer`.
+- Datos de ejemplo: vacunas, pesos y tres visitas pasadas de Nala.
+- Pendiente para después: notas clínicas de consulta (`consultas`) y corregir una vacuna mal cargada.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S5 · Carnet y vacunas**: enlace seguro de solo lectura, vacunas, peso y visitas; un enlace revocado deja de abrir.
+- **S6 · WhatsApp y recordatorios**: agente, recordatorios de vacunas y emergencias; una emergencia llega a una persona.
 - Para activar WhatsApp: cuenta de Meta, plantilla `mascota_lista` aprobada y los secretos de `enviar-avisos`.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.

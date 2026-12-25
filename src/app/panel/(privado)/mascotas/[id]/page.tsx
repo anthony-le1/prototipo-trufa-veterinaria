@@ -4,11 +4,20 @@ import { notFound } from "next/navigation";
 import { requerirPerfil } from "@/lib/auth/requerir-perfil";
 import { mostrarCelular } from "@/lib/celular";
 import { CLASE_ESTADO, NOMBRE_ESTADO, type EstadoCita } from "@/lib/citas";
-import { fechaLarga, fechaLocal, horaLocal } from "@/lib/horario";
+import { GraficoPeso } from "@/components/carnet/grafico-peso";
+import {
+  CLASE_ESTADO_VACUNA,
+  NOMBRE_ESTADO_VACUNA,
+  estadoVacuna,
+  fechaCorta,
+  kg,
+} from "@/lib/carnet";
+import { fechaLarga, fechaLocal, hoyEnEcuador, horaLocal } from "@/lib/horario";
 import { formatearDinero } from "@/lib/precios";
 import { createClient } from "@/lib/supabase/server";
 import { enlaceWhatsApp } from "@/lib/web/whatsapp";
 import { FormularioFicha } from "./formulario-ficha";
+import { EnlaceCarnet, FormularioPeso, FormularioVacuna } from "./salud";
 
 export const metadata: Metadata = { title: "Ficha de la mascota" };
 
@@ -18,23 +27,50 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
 
-  const [{ data: m }, { data: citas }] = await Promise.all([
-    supabase
-      .from("mascotas")
-      .select(
-        "id, nombre, especie, raza, tamano, nacimiento, alergias, notas_manejo, duenos (nombre, celular, correo)",
-      )
-      .eq("id", id)
-      .maybeSingle(),
-    supabase
-      .from("citas")
-      .select("id, periodo, estado, total, servicios (nombre), profesionales (nombre)")
-      .eq("mascota_id", id)
-      .order("periodo", { ascending: false })
-      .limit(30),
-  ]);
+  const [{ data: m }, { data: citas }, { data: vacunas }, { data: pesos }, { data: enlaces }] =
+    await Promise.all([
+      supabase
+        .from("mascotas")
+        .select(
+          "id, nombre, especie, raza, tamano, nacimiento, alergias, notas_manejo, duenos (nombre, celular, correo)",
+        )
+        .eq("id", id)
+        .maybeSingle(),
+      supabase
+        .from("citas")
+        .select("id, periodo, estado, total, servicios (nombre), profesionales (nombre)")
+        .eq("mascota_id", id)
+        .order("periodo", { ascending: false })
+        .limit(30),
+      supabase
+        .from("vacunas")
+        .select("id, tipo, nombre, aplicada_en, proxima_en, lote, profesionales (nombre)")
+        .eq("mascota_id", id)
+        .order("aplicada_en", { ascending: false }),
+      supabase
+        .from("pesos")
+        .select("kg, registrado_en")
+        .eq("mascota_id", id)
+        .order("registrado_en", { ascending: false })
+        .limit(12),
+      // RLS: solo recepción, gerencia y veterinaria ven los enlaces
+      supabase
+        .from("enlaces_carnet")
+        .select("vence_en, usos, ultimo_uso_en")
+        .eq("mascota_id", id)
+        .is("revocado_en", null)
+        .gt("vence_en", new Date().toISOString())
+        .limit(1),
+    ]);
   if (!m) notFound();
   const gestiona = perfil.rol === "recepcion" || perfil.rol === "gerencia";
+  const vacuna = perfil.rol === "veterinario" || perfil.rol === "gerencia";
+  const comparte = gestiona || perfil.rol === "veterinario";
+  const hoy = hoyEnEcuador();
+  const enlace = enlaces?.[0];
+  const serie = [...(pesos ?? [])]
+    .reverse()
+    .map((p) => ({ kg: Number(p.kg), fecha: p.registrado_en }));
 
   return (
     <main className="mx-auto grid w-full max-w-4xl gap-3 p-4 sm:p-6">
@@ -84,6 +120,87 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
       <section aria-label="Ficha" className="rounded-lg bg-card p-6">
         <FormularioFicha id={m.id} mascota={m} />
       </section>
+
+      <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
+        <section
+          aria-labelledby="titulo-vacunas"
+          className="grid content-start gap-3 rounded-lg bg-card p-6"
+        >
+          <h2 id="titulo-vacunas" className="font-titulos text-xl font-medium">
+            Vacunas y desparasitación
+          </h2>
+          {(vacunas ?? []).length === 0 && (
+            <p className="text-sm text-muted-foreground">Sin vacunas registradas.</p>
+          )}
+          <ul className="grid">
+            {(vacunas ?? []).map((v) => {
+              const estado = estadoVacuna(v.proxima_en, hoy);
+              return (
+                <li
+                  key={v.id}
+                  className="flex items-center justify-between gap-3 border-b py-2 last:border-0"
+                >
+                  <div>
+                    <p className="font-semibold">{v.nombre}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {fechaCorta(v.aplicada_en)}
+                      {v.proxima_en && ` → ${fechaCorta(v.proxima_en)}`}
+                      {v.lote && ` · lote ${v.lote}`}
+                      {v.profesionales && ` · ${v.profesionales.nombre}`}
+                    </p>
+                  </div>
+                  <span className={`text-sm font-semibold ${CLASE_ESTADO_VACUNA[estado]}`}>
+                    {NOMBRE_ESTADO_VACUNA[estado]}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {vacuna && (
+            <details className="rounded-lg bg-muted p-4">
+              <summary className="min-h-11 cursor-pointer content-center font-semibold">
+                Registrar vacuna
+              </summary>
+              <div className="pt-3">
+                <FormularioVacuna mascota={m.id} hoy={hoy} />
+              </div>
+            </details>
+          )}
+        </section>
+
+        <div className="grid content-start gap-3">
+          <section
+            aria-labelledby="titulo-peso"
+            className="grid gap-3 rounded-lg bg-muted p-6 text-primary"
+          >
+            <h2 id="titulo-peso" className="font-titulos text-xl font-medium">
+              Peso{" "}
+              {serie.length > 0 && (
+                <span className="text-base">· {kg(serie[serie.length - 1].kg)}</span>
+              )}
+            </h2>
+            <GraficoPeso pesos={serie} nombre={m.nombre} />
+            <FormularioPeso mascota={m.id} hoy={hoy} />
+          </section>
+
+          {comparte && (
+            <section
+              aria-labelledby="titulo-carnet"
+              className="grid gap-3 rounded-lg bg-secondary p-6"
+            >
+              <h2 id="titulo-carnet" className="font-titulos text-xl font-medium">
+                Carnet para el dueño
+              </h2>
+              <p className="text-sm">
+                {enlace
+                  ? `Hay un enlace activo hasta el ${fechaCorta(enlace.vence_en)}. Se abrió ${enlace.usos} ${enlace.usos === 1 ? "vez" : "veces"}.`
+                  : "No hay enlace activo. Muestra vacunas, peso y visitas; nunca datos del dueño."}
+              </p>
+              <EnlaceCarnet mascota={m.id} activo={Boolean(enlace)} />
+            </section>
+          )}
+        </div>
+      </div>
 
       <section aria-labelledby="titulo-historial" className="grid gap-2 rounded-lg bg-muted p-6">
         <h2 id="titulo-historial" className="font-titulos text-xl font-medium">
