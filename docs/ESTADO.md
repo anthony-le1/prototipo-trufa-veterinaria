@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S6 · WhatsApp y recordatorios terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S7 · Cierre (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** las 8 fases del plan (S0 a S7) están terminadas como prototipo, el 2026-12-25. Lo que sigue depende de Anthony o del primer cliente (ver «Siguiente»).
 
 ## Hecho ✅
 
@@ -140,13 +140,37 @@ Lo prueban `supabase/tests/whatsapp.sql`, el webhook firmado y el navegador.
 - Panel: «Mensajes» (bandeja con las emergencias primero, hilo, responder, atender, devolver al asistente) y «Probar el asistente».
 - Para activar WhatsApp de verdad: cuenta de Meta, plantillas aprobadas y los secretos `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` y `NEGOCIO_SLUG` en las funciones.
 
+### S7 · Cierre (terminada el 2026-12-25)
+
+Criterio cumplido: restaurar un respaldo funciona. `npm run test:respaldo`:
+
+1. respalda los datos;
+2. recrea la base vacía solo con las migraciones;
+3. restaura;
+4. comprueba que las 29 tablas tengan las mismas filas y que esté la marca de la auditoría;
+5. corre todas las pruebas de permisos sobre los datos restaurados.
+
+También se entró al panel con las cuentas restauradas.
+
+- `npm run test:humo`: páginas, cabeceras de seguridad, panel cerrado sin sesión y API cerrada para anon (23 comprobaciones).
+- `npm run test:zap`: OWASP ZAP base contra producción local. 0 fallos; dos alertas anotadas en `scripts/zap-reglas.tsv` (D-35).
+- Accesibilidad con axe-core (WCAG 2.2 AA): 0 fallas en el sitio, el acceso, el carnet y 10 pantallas del panel.
+- `npm audit`: 0 vulnerabilidades.
+- Cabeceras nuevas: `X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, y `worker-src` y `manifest-src` en la CSP.
+- Manuales:
+  - [Manual de uso](MANUAL.md): roles, un día normal, emergencias y un guion de demostración de 10 minutos.
+  - [Despliegue](DESPLIEGUE.md): nube, WhatsApp, respaldo y restauración.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S7 · Cierre**: pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales; restaurar un respaldo funciona.
+- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-35.
+- Revisión de un abogado antes de usar datos reales (CUMPLIMIENTO.md y el aviso de privacidad, que sigue en borrador).
+- Activar WhatsApp: cuenta de Meta, plantillas aprobadas y secretos ([Despliegue](DESPLIEGUE.md#3-whatsapp-meta)).
+- Pendientes del prototipo: notas clínicas de consulta, corregir una vacuna mal cargada y pruebas de punta a punta automáticas del navegador.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).

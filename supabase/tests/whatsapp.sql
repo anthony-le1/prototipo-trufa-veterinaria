@@ -93,7 +93,11 @@ begin
   -- 5. Recordatorios: una vez por vacuna y por cita; BAJA los apaga
   insert into vacunas (negocio_id, mascota_id, nombre, aplicada_en, proxima_en)
   select v_neg, id, 'Leptospirosis', current_date - 360, current_date + 5 from mascotas where nombre = 'Bruno';
-  assert programar_recordatorios() = 2, 'No programó los recordatorios (vacuna de Bruno y cita de Pelusa)';
+  -- La tarea diaria real puede haber corrido ya hoy: se mira que exista uno por hecho, no cuántos nuevos
+  perform programar_recordatorios();
+  assert exists (select 1 from avisos a join citas c on a.clave_unica = 'cita:' || c.id
+                 join mascotas m on m.id = c.mascota_id where m.nombre = 'Pelusa'),
+    'No programó el recordatorio de la cita de mañana';
   assert programar_recordatorios() = 0, 'Repitió recordatorios';
   assert exists (select 1 from avisos where tipo = 'vacuna' and datos ->> 'vacuna' = 'Leptospirosis'), 'Falta el de la vacuna';
   assert not exists (select 1 from avisos where tipo = 'vacuna' and datos ->> 'vacuna' = 'Séxtuple'),

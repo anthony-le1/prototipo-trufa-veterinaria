@@ -23,6 +23,8 @@ function construirCsp(nonce: string) {
     `connect-src 'self' ${supabaseUrl}`,
     "frame-src https://challenges.cloudflare.com",
     "frame-ancestors 'none'",
+    "worker-src 'self'",
+    "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

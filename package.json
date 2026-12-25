@@ -10,6 +10,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:bd": "bash scripts/probar-bd.sh",
+    "test:respaldo": "bash scripts/probar-respaldo.sh",
+    "test:humo": "bash scripts/probar-humo.sh",
+    "test:zap": "bash scripts/probar-zap.sh",
     "configurar:local": "bash scripts/configurar-local.sh",
     "tipos:bd": "supabase gen types typescript --local > src/types/database.ts"
   },

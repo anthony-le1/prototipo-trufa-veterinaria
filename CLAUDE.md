@@ -4,7 +4,7 @@ Instrucciones para cualquier IA o persona que trabaje en este repositorio. Léel
 
 ## Estado
 
-**S0 a S6 terminadas** (2026-12-25). Anthony pidió seguir con las fases siguientes. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
+**S0 a S7 terminadas** (2026-12-25). Anthony pidió seguir con las fases siguientes. Lee primero `docs/ESTADO.md`: dice qué existe y qué sigue. El alcance comercial tampoco está definido: puede ser solo la web, la web con agente o el sistema con panel (ver `docs/CUMPLIMIENTO.md`). No cargues datos reales de personas en este repositorio. El prototipo visual está en `docs/prototipo/` y es la referencia de diseño.
 
 ## Qué leer
 
@@ -37,6 +37,9 @@ npx supabase db reset                # recrea la base con migraciones y seed
 npm run configurar:local             # después de cada reset: secreto del servidor en Vault
 npm run tipos:bd                     # regenera src/types/database.ts (no se edita a mano)
 npm run test:bd                      # pruebas de permisos y RLS
+npm run test:respaldo                # restaurar un respaldo (recrea la base local)
+npm run test:humo                    # con la app en marcha: páginas y cabeceras
+npm run test:zap                     # OWASP ZAP base contra producción local
 npm run lint && npm run format:check && npm run build
 ```
 

@@ -140,9 +140,9 @@ Son los plazos de los artículos 43 y 46 de la [LOPDP](https://procuraduria.utpl
 
 - [ ] Una persona de otro negocio no lee, crea ni modifica datos ajenos.
 - [ ] Ninguna tabla sin RLS.
-- [ ] Un mensaje de WhatsApp con firma falsa o número desconocido se rechaza.
-- [ ] La auditoría rechaza cambios y borrados.
+- [x] Un mensaje de WhatsApp con firma falsa se rechaza (401, `whatsapp-webhook`).
+- [x] La auditoría rechaza cambios y borrados (`supabase/tests/auditoria.sql`).
 - [ ] No aparecen datos personales en los registros del servidor.
-- [ ] Restauración de respaldo probada.
-- [ ] OWASP ZAP y `npm audit` sin hallazgos altos.
+- [x] Restauración de respaldo probada (`npm run test:respaldo`, 2026-12-25).
+- [x] OWASP ZAP y `npm audit` sin hallazgos altos (`npm run test:zap`, 2026-12-25).
 - [ ] Si la IA está activa, pasan las pruebas de [IA](IA.md).

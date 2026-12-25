@@ -2,7 +2,7 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
-**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · S7 · Cierre · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -22,6 +22,8 @@ Sistema web para veterinarias con peluquería: **sitio público con reservas**, 
 - [Contrato, borrador](docs/legal/CONTRATO-BORRADOR.md): para revisar con un abogado
 - [CLAUDE.md](CLAUDE.md): reglas para trabajar en este repositorio
 - [Prototipo](docs/PROTOTIPO.md): cómo abrirlo, manual de uso y créditos
+- [Manual de uso](docs/MANUAL.md): qué hace cada rol y guion de demostración
+- [Despliegue](docs/DESPLIEGUE.md): nube, WhatsApp, respaldo y restauración
 
 **Alcance sin definir.** Puede venderse como página web, como web con agente de WhatsApp o como sistema con panel. Este README describe el alcance completo; los [niveles](docs/CUMPLIMIENTO.md) indican qué cambia.
 
@@ -472,7 +474,7 @@ El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en 
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
 
-**S0 empezó el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Las fases S1 en adelante esperan a que Anthony lo decida o un cliente confirme, y antes se revisan las preguntas de [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
+**S0 empezó el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Anthony pidió seguir con las demás fases, y **S0 a S7 quedaron terminadas como prototipo el 2026-12-25**. Antes de vender se revisan las decisiones propuestas en [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 
 **Fuera de la versión 1:** facturación electrónica, pagos en línea y aplicación móvil nativa.
 
@@ -498,6 +500,9 @@ npm run configurar:local        # secreto del servidor en Vault y en .env.local
 npm run tipos:bd                # regenera src/types/database.ts
 npm run dev                     # http://localhost:3006
 npm run test:bd                 # pruebas de permisos y RLS
+npm run test:respaldo           # respalda, recrea la base y restaura (borra los datos locales)
+npm run test:humo               # con la app en marcha: páginas, cabeceras y API cerrada
+npm run test:zap                # con npm run build && npm start: OWASP ZAP base
 ```
 
 Usuarios de prueba: `gerencia@`, `recepcion@`, `peluquero@` y `veterinario@trufa-demo.test`, todos con `Demo12345!`. Gerencia activa los dos pasos la primera vez. Los correos de invitación y recuperación llegan a Mailpit, en `http://127.0.0.1:55524`.

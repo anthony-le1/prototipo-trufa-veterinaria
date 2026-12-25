@@ -1,0 +1,2 @@
+10049	IGNORE	(Informativa: el panel y las páginas con datos no se guardan en caché a propósito)
+90004	IGNORE	(COEP require-corp rompería el iframe de Turnstile; riesgo aceptado, D-35)

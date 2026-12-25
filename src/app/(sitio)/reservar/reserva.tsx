@@ -363,13 +363,13 @@ export function Reserva({
       <aside className="grid gap-2 rounded-lg bg-primary p-6 text-primary-foreground lg:sticky lg:top-4">
         <h2 className="font-titulos text-xl font-medium">Tu turno</h2>
         <p>{servicio?.nombre ?? "Elige un servicio"}</p>
-        <p className="text-sm opacity-80">
+        <p className="text-sm text-primary-foreground/80">
           {NOMBRE_TAMANO[tamano]}
           {conNudos && " · con nudos"}
           {extrasElegidos.length > 0 &&
             ` · ${extrasElegidos.map((e) => e.nombre.toLowerCase()).join(", ")}`}
         </p>
-        <p className="text-sm opacity-80 first-letter:uppercase">
+        <p className="text-sm text-primary-foreground/80 first-letter:uppercase">
           {fechaLarga(fecha)}
           {inicio && ` · ${horaLocal(inicio)}`}
         </p>
@@ -378,7 +378,9 @@ export function Reserva({
             <p className="font-titulos text-4xl leading-none font-medium">
               {formatearDinero(cotizacion.precio)}
             </p>
-            <p className="text-sm opacity-80">{formatearDuracion(cotizacion.minutos)}</p>
+            <p className="text-sm text-primary-foreground/80">
+              {formatearDuracion(cotizacion.minutos)}
+            </p>
           </div>
         )}
         <p className="text-xs opacity-70">Pagas en el local, al recoger a tu mascota.</p>
