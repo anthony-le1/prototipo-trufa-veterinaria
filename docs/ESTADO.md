@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** S2 · Sitio y servicios terminada en local, sin commit; S3 espera a que Anthony la pida (ver el plan en el [README](../README.md#plan-de-construcción))
+**Fase actual:** S3 · Agenda y mascotas terminada (Anthony pidió seguir con las fases el 2026-12-24). Sigue S4 · Tablero del día (ver el plan en el [README](../README.md#plan-de-construcción))
 
 ## Hecho ✅
 
@@ -34,7 +34,7 @@
 - Pruebas: `supabase/tests/acceso.sql` y `auditoria.sql`, más `seguridad.sql` actualizado. `npm run test:bd`, lint, formato y build pasan.
 - Probado en el navegador: login de recepción y gerencia, activación de TOTP, invitación con correo, activación de la cuenta invitada, desactivación, bloqueo tras 3 intentos y cierre de sesión.
 
-### S2 · Sitio y servicios (terminada el 2026-12-24, sin commit)
+### S2 · Sitio y servicios (terminada el 2026-12-24, CI en verde con `4cef712`)
 
 Criterio cumplido: gerencia cambió el precio del baño en el panel y la web mostró el nuevo de inmediato.
 
@@ -63,13 +63,34 @@ Criterio cumplido: gerencia cambió el precio del baño en el panel y la web mos
   - calculadora: Caniche grande con nudos y uñas da $58 y 2 h 45 min;
   - cambio de precio y de horario desde el panel, reflejado en la web y en la auditoría.
 
+### S3 · Agenda y mascotas (terminada el 2026-12-25)
+
+Criterio cumplido: dos reservas **simultáneas** del mismo turno (dos peticiones a la vez contra la base), una entra y la otra recibe `turno_ocupado`. También está en `supabase/tests/agenda.sql`.
+
+- Migración `20261225000000_s3_agenda_y_mascotas.sql`:
+  - Tablas `duenos`, `mascotas`, `profesionales`, `citas` y `cita_extras`, con llaves compuestas para no cruzar negocios.
+  - `citas` tiene las restricciones de exclusión `profesional_sin_cruce` y `mascota_sin_cruce` (`btree_gist`). El precio se copia al reservar.
+  - Funciones internas: `cotizar_cita`, `franja_del_dia`, `huecos_libres` y `crear_cita` (prueba cada profesional libre).
+  - Web, con el secreto del servidor: `turnos_disponibles` y `reservar_turno_web` (límite por IP y por celular, constancia del aviso).
+  - Panel: `turnos_disponibles_panel`, `reservar_turno_panel` y `cambiar_estado_cita`.
+  - RLS: el peluquero ve solo sus citas y no ve dueños; nadie escribe citas directamente. Auditoría de citas sin datos personales y de dueños y mascotas solo con nombres de campos.
+- Seed: tres profesionales, tres dueños y cuatro mascotas ficticios, y citas para hoy y mañana (D-22).
+- Web: `/reservar` (servicio, tamaño, extras, día, hora libre y datos) y `/privacidad` (borrador). La portada, la calculadora y el menú llevan a reservar.
+- Panel:
+  - `/panel/agenda`: día por profesional, avisos de alergias y notas, confirmar, cancelar con motivo, atendida y no vino, y enlace de WhatsApp para confirmar.
+  - `/panel/agenda/nueva`: horarios libres con precio y duración calculados por la base.
+  - `/panel/mascotas`: búsqueda, alta con dueño por celular y ficha editable con historial.
+  - `/panel`: resumen del día.
+- Probado en el navegador: reserva web, confirmación y cancelación, cita desde el panel ($40 y 1 h 55 min para un caniche mediano), ficha y alta de mascota.
+- Nota local: si `npm run dev` falla con el código `0xc0000142` (Turbopack no logra abrir un proceso), arráncalo desde PowerShell en lugar de Git Bash.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- **S3 · Agenda y mascotas** (cuando Anthony lo pida): reserva en línea con la duración calculada por la base (los precios y el horario de S2 ya existen).
+- **S4 · Tablero del día**: etapas en vivo de cada visita y aviso «ya está lista», enviado una sola vez.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).

@@ -158,12 +158,23 @@ export function CalculadoraCortes({
           <p className="text-sm text-muted-foreground">Listo en {formatearDuracion(minutos)}</p>
         </div>
         <a
+          href={`/reservar?${new URLSearchParams({
+            servicio: corte.id,
+            tamano,
+            nudos: nudos ? "1" : "0",
+            extras: [...conExtras].join(","),
+          })}`}
+          className="inline-flex min-h-13 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-marca-frambuesa"
+        >
+          Reservar este corte
+        </a>
+        <a
           href={enlaceWhatsApp(whatsapp, mensaje)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-13 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-marca-frambuesa"
+          className="text-center text-sm underline"
         >
-          Pedir este corte por WhatsApp
+          o pregúntalo por WhatsApp
         </a>
       </div>
     </div>

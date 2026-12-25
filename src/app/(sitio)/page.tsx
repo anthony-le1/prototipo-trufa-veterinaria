@@ -28,7 +28,7 @@ export default async function Inicio() {
       precio: tieneRecargoPorTamano(s)
         ? `desde ${formatearDinero(precioDesde(s))}`
         : formatearDinero(s.precio_base),
-      enlace: wa(`Hola, quiero agendar: ${s.nombre.toLowerCase()}.`),
+      enlace: `/reservar?servicio=${s.id}`,
       gesto: GESTO_POR_TIPO[s.tipo],
     }));
 
@@ -53,9 +53,7 @@ export default async function Inicio() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
             <a
-              href={wa("Hola, quiero un baño para mi perro.")}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/reservar?servicio=${servicios.find((s) => s.tipo === "bano")?.id ?? ""}`}
               className="group relative min-h-[170px] overflow-hidden rounded-lg"
             >
               <Image
@@ -198,14 +196,22 @@ export default async function Inicio() {
               </h2>
               <p className="mt-3 text-lg">{negocio?.direccion ?? "Quito"}</p>
             </div>
-            <a
-              href={wa("Hola, quiero agendar un turno.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-13 items-center justify-center justify-self-start rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-marca-frambuesa"
-            >
-              Agendar por WhatsApp
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/reservar"
+                className="inline-flex min-h-13 items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:bg-marca-frambuesa"
+              >
+                Reservar turno
+              </a>
+              <a
+                href={wa("Hola, tengo una pregunta.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-13 items-center px-4 font-semibold underline"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -213,7 +219,11 @@ export default async function Inicio() {
       <footer className="mx-auto w-[min(1440px,100%-40px)] py-8 text-sm text-muted-foreground">
         <p>
           Prototipo con marca, mascotas y cifras ficticias. Las fotos son de referencia. El lodo del
-          «antes» y la animación de Nala son montajes digitales sobre la misma foto.
+          «antes» y la animación de Nala son montajes digitales sobre la misma foto.{" "}
+          <a href="/privacidad" className="underline">
+            Aviso de privacidad
+          </a>
+          .
         </p>
       </footer>
     </>

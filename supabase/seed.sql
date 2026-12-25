@@ -89,3 +89,57 @@ begin
   insert into excepciones_horario (negocio_id, fecha, motivo) values
     (v_neg, '2026-12-25', 'Navidad'), (v_neg, '2027-01-01', 'Año Nuevo');
 end $$;
+
+-- S3: profesionales, dueños, mascotas y citas FICTICIOS para la demo (D-22).
+-- Las citas se crean para hoy y mañana, así la agenda nunca está vacía al presentar.
+do $$
+declare
+  v_neg uuid := '11111111-1111-1111-1111-111111111111';
+  v_hoy date := (now() at time zone 'America/Guayaquil')::date;
+  v_pelu uuid; v_pelu2 uuid; v_vet uuid;
+  v_carla uuid; v_luis uuid; v_maria uuid;
+  v_nala uuid; v_copete uuid; v_bruno uuid; v_pelusa uuid;
+  c record;
+  v_cot record;
+begin
+  insert into profesionales (negocio_id, perfil_id, nombre, tipo, orden) values
+    (v_neg, '44444444-4444-4444-4444-444444444444', 'Peluquero Demo', 'peluquero', 1) returning id into v_pelu;
+  insert into profesionales (negocio_id, nombre, tipo, orden) values
+    (v_neg, 'Andrea (sin cuenta)', 'peluquero', 2) returning id into v_pelu2;
+  insert into profesionales (negocio_id, perfil_id, nombre, tipo, orden) values
+    (v_neg, '55555555-5555-5555-5555-555555555555', 'Veterinaria Demo', 'veterinario', 1) returning id into v_vet;
+
+  insert into duenos (negocio_id, nombre, celular) values (v_neg, 'Carla Demo', '593990000101') returning id into v_carla;
+  insert into duenos (negocio_id, nombre, celular, correo) values (v_neg, 'Luis Demo', '593990000102', 'luis@ejemplo.test') returning id into v_luis;
+  insert into duenos (negocio_id, nombre, celular) values (v_neg, 'María Demo', '593990000103') returning id into v_maria;
+
+  insert into mascotas (negocio_id, dueno_id, nombre, raza, tamano, nacimiento, notas_manejo)
+    values (v_neg, v_carla, 'Nala', 'Shih tzu', 'pequeno', '2022-03-10', 'Le asusta el secador: usarlo en tibio y lejos.') returning id into v_nala;
+  insert into mascotas (negocio_id, dueno_id, nombre, raza, tamano, alergias)
+    values (v_neg, v_luis, 'Copete', 'Caniche', 'mediano', 'Champú con avena') returning id into v_copete;
+  insert into mascotas (negocio_id, dueno_id, nombre, raza, tamano, nacimiento)
+    values (v_neg, v_maria, 'Bruno', 'Labrador', 'grande', '2019-08-01') returning id into v_bruno;
+  insert into mascotas (negocio_id, dueno_id, nombre, raza, tamano)
+    values (v_neg, v_maria, 'Pelusa', 'Bichón', 'pequeno') returning id into v_pelusa;
+
+  for c in
+    select * from (values
+      (v_nala, 'Baño', v_pelu, 0, '09:00'::time, 'confirmada', 'panel', false),
+      (v_copete, 'Caniche clásico', v_pelu2, 0, '10:30'::time, 'confirmada', 'panel', true),
+      (v_bruno, 'Consulta', v_vet, 0, '11:00'::time, 'confirmada', 'panel', false),
+      (v_pelusa, 'Redondo', v_pelu, 1, '09:30'::time, 'pendiente', 'web', false)
+    ) as t (mascota, servicio, profesional, dia, hora, estado, origen, nudos)
+  loop
+    select * into v_cot from cotizar_cita(v_neg,
+      (select id from servicios where negocio_id = v_neg and nombre = c.servicio),
+      (select tamano from mascotas where id = c.mascota), c.nudos, '{}');
+    insert into citas (negocio_id, mascota_id, profesional_id, servicio_id, tamano, nudos, periodo,
+      precio_servicio, total, estado, origen)
+    select v_neg, c.mascota, c.profesional, s.id, m.tamano, c.nudos,
+      tstzrange(((v_hoy + c.dia) + c.hora) at time zone 'America/Guayaquil',
+                ((v_hoy + c.dia) + c.hora) at time zone 'America/Guayaquil' + make_interval(mins => v_cot.minutos)),
+      v_cot.precio_servicio, v_cot.total, c.estado, c.origen
+    from servicios s, mascotas m
+    where s.negocio_id = v_neg and s.nombre = c.servicio and m.id = c.mascota;
+  end loop;
+end $$;

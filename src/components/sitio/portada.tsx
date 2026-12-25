@@ -119,8 +119,6 @@ export function Portada({
             <a
               key={b.texto}
               href={b.enlace}
-              target="_blank"
-              rel="noopener noreferrer"
               onPointerEnter={(e) => e.pointerType === "mouse" && gesto(b.gesto, 2.6)}
               onFocus={() => gesto(b.gesto, 2.6)}
               className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-primary px-5 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-marca-frambuesa sm:min-h-14 sm:px-6"

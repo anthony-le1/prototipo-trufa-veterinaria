@@ -10,9 +10,9 @@ export default function SitioLayout({ children }: { children: React.ReactNode })
         </Link>
         <nav aria-label="Secciones" className="ml-auto hidden gap-1 sm:flex">
           {[
-            { href: "#servicios", texto: "Servicios" },
-            { href: "#cortes", texto: "Cortes" },
-            { href: "#horario", texto: "Horario" },
+            { href: "/#servicios", texto: "Servicios" },
+            { href: "/#cortes", texto: "Cortes" },
+            { href: "/#horario", texto: "Horario" },
           ].map((e) => (
             <a
               key={e.href}
@@ -23,6 +23,12 @@ export default function SitioLayout({ children }: { children: React.ReactNode })
             </a>
           ))}
         </nav>
+        <a
+          href="/reservar"
+          className="ml-auto inline-flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground hover:bg-marca-frambuesa sm:ml-0"
+        >
+          Reservar
+        </a>
       </header>
       {children}
     </>

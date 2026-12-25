@@ -46,7 +46,7 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 
 | Dato | ¿Se guarda? | Motivo |
 |---|---|---|
-| Nombre, celular, correo opcional del dueño | Sí | Turnos y avisos |
+| Nombre, celular, correo opcional del dueño | Sí | Turnos y avisos. Tabla `duenos` desde S3; la web pide nombre y celular, el panel también el correo |
 | Nombre, correo y rol del personal | Sí | Entrar al panel y saber quién hizo cada acción |
 | Correo en los intentos de acceso fallidos | Sí, con plazo | Bloquear la cuenta tras 3 intentos |
 | IP de quien entra o hace una acción | Sí, con plazo | Limitar abusos y auditoría |
@@ -143,7 +143,7 @@ Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los
 - [ ] Puntaje de gran escala calculado y guardado.
 - [ ] Contrato y anexo de datos firmados ([borrador](legal/CONTRATO-BORRADOR.md)).
 - [ ] Evaluación de impacto, si corresponde, **antes** de cargar datos.
-- [ ] Aviso de privacidad y consentimientos aprobados por la peluquería.
+- [ ] Aviso de privacidad y consentimientos aprobados por la peluquería. Hay un **borrador** en `/privacidad` (S3); cada reserva web guarda una constancia `aviso_reserva` con la versión del texto en `consentimientos`.
 - [ ] Cuenta de Meta Business a nombre de la peluquería.
 - [ ] Pruebas de [Seguridad](SEGURIDAD.md) completas.
 

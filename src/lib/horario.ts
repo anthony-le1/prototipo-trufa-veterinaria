@@ -51,3 +51,37 @@ export function fechaLarga(fecha: string) {
     timeZone: "UTC",
   }).format(new Date(Date.UTC(a, m - 1, d)));
 }
+
+const ZONA = "America/Guayaquil";
+
+// "AAAA-MM-DD" + n días
+export function sumarDias(fecha: string, dias: number) {
+  const [a, m, d] = fecha.split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, d + dias)).toISOString().slice(0, 10);
+}
+
+// Hora local de Ecuador de un instante: "09:30"
+export function horaLocal(instante: string | Date) {
+  return new Intl.DateTimeFormat("es-EC", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: ZONA,
+  }).format(new Date(instante));
+}
+
+// Fecha local de Ecuador de un instante: "AAAA-MM-DD"
+export function fechaLocal(instante: string | Date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date(instante));
+}
+
+// Inicio y fin de un día de Ecuador como instantes ISO (Ecuador no cambia de hora: UTC-5)
+export function limitesDelDia(fecha: string) {
+  return {
+    desde: `${fecha}T00:00:00-05:00`,
+    hasta: `${sumarDias(fecha, 1)}T00:00:00-05:00`,
+  };
+}
+
+export const esFecha = (v: unknown): v is string =>
+  typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);

@@ -6,7 +6,7 @@ import type { Database } from "@/types/database";
 // El sitio público lee solo las vistas web_*, sin sesión (anon). Un despliegue = un negocio.
 export const SLUG_NEGOCIO = process.env.NEGOCIO_SLUG ?? "trufa-demo";
 
-function clientePublico() {
+export function clientePublico() {
   return createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

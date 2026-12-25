@@ -36,7 +36,8 @@ begin
   where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype
     and has_function_privilege('anon', p.oid, 'execute')
     and p.proname not in ('login_bloqueado', 'registrar_intento_login_fallido',
-                          'permitir_recuperacion', 'permitir_ingreso');
+                          'permitir_recuperacion', 'permitir_ingreso',
+                          'turnos_disponibles', 'reservar_turno_web');
   assert v_lista is null, 'Funciones abiertas a anon: ' || v_lista;
 
   -- 5. Toda función con permisos elevados fija su search_path

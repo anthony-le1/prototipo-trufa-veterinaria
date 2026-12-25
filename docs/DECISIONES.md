@@ -25,6 +25,10 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-19 | Invitar, cambiar rol y desactivar se hacen solo con funciones; al desactivar se cierran las sesiones | Cada cambio de permisos queda auditado y nadie se cambia su propio rol | Aprobada 2026-12-24 |
 | D-20 | S2 usa datos de ejemplo: precios del prototipo, recargo de mediano +$6/+15 min y grande +$12/+30 min, lunes a viernes de 09:00 a 18:00, sábado de 09:00 a 14:00 y domingo cerrado. La web no anuncia «urgencias 24 horas»: invita a escribir por WhatsApp | Es un prototipo; gerencia cambia todo desde el panel cuando el cliente responda | Aprobada 2026-12-24 (Anthony: «usa datos de ejemplo razonables») |
 | D-21 | Un despliegue sirve el sitio de un solo negocio, elegido con `NEGOCIO_SLUG` | El sitio público no tiene sesión; el negocio no puede salir de un dato del navegador | Propuesta 2026-12-24 |
+| D-22 | La demo trae dueños, mascotas y citas ficticios para hoy y mañana, y una peluquera sin cuenta («Andrea») | Al presentar, la agenda nunca está vacía y se ve el reparto entre dos peluqueros | Propuesta 2026-12-25 |
+| D-23 | La reserva web queda «por confirmar»; el dueño se busca por celular y la web nunca cambia su nombre | Recepción confirma por WhatsApp; nadie puede sobrescribir los datos de otra persona escribiendo su número | Propuesta 2026-12-25 |
+| D-24 | Turnos cada 30 minutos, desde 30 minutos después de ahora y hasta 30 días adelante. Límite: 5 reservas por hora por IP y 3 por día por celular | Valores razonables para el prototipo; se ajustan con el cliente | Propuesta 2026-12-25 |
+| D-25 | El peluquero ve solo sus citas y ningún dato del dueño; recepción y gerencia agendan y cancelan (con motivo) | README, Roles: el peluquero necesita sus turnos y las notas de manejo, no el celular | Propuesta 2026-12-25 |
 
 ## Preguntas para el primer cliente
 
