@@ -8,9 +8,10 @@ Sitio y tablero para una veterinaria con peluquería: reserva de baño y corte, 
 
 ## Cómo abrirlo
 
-No necesita instalación ni compilación. Desde la carpeta del proyecto:
+No necesita instalación ni compilación. Los archivos están en `docs/prototipo/`:
 
 ```bash
+cd docs/prototipo
 python -m http.server 8000
 ```
 
