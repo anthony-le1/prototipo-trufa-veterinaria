@@ -66,6 +66,7 @@ pg_restore -d "$URL_NUEVA" --data-only --disable-triggers --no-owner --exit-on-e
 | `npm run test:bd` | Permisos, RLS y reglas de cada fase (8 archivos) | Todas pasan |
 | `npm run test:respaldo` | Restaurar un respaldo | Pasa |
 | `npm run test:humo` | Páginas, cabeceras, panel cerrado, API cerrada para anon | 23 de 23 |
+| `npm run test:e2e` | Seis recorridos en Chromium: reserva, tablero, carnet, nota de consulta, emergencia y auditoría (con segundo factor). También en la CI | 6 de 6 |
 | `npm run test:zap` | OWASP ZAP base (pasivo) con la app en producción local | 0 fallos, 0 advertencias nuevas (2 anotadas en `scripts/zap-reglas.tsv`) |
 | `npm audit` | Dependencias | 0 vulnerabilidades |
 | axe-core (WCAG 2.2 AA) | Sitio, acceso, carnet y 10 pantallas del panel | 0 fallas |

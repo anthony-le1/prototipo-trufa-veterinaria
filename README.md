@@ -507,6 +507,7 @@ npm run test:bd                 # pruebas de permisos y RLS
 npm run test:respaldo           # respalda, recrea la base y restaura (borra los datos locales)
 npm run test:humo               # con la app en marcha: páginas, cabeceras y API cerrada
 npm run test:zap                # con npm run build && npm start: OWASP ZAP base
+npm run test:e2e                # tras db reset, configurar:local y build: pruebas del navegador
 ```
 
 Usuarios de prueba: `gerencia@`, `recepcion@`, `peluquero@` y `veterinario@trufa-demo.test`, todos con `Demo12345!`. Gerencia activa los dos pasos la primera vez. Los correos de invitación y recuperación llegan a Mailpit, en `http://127.0.0.1:55524`.

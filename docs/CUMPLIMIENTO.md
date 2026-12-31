@@ -124,6 +124,7 @@ Pasar de 3 años suma puntos de gran escala. Los documentos contables siguen los
 | Meta (WhatsApp) | Mensajes | Celular y contenido del chat | Webhook `whatsapp-webhook` y envíos de `enviar-avisos` listos (S4 y S6); apagados hasta tener cuenta, plantillas aprobadas y secretos |
 | Resend | Correo | Correo y contenido del aviso | Previsto |
 | Cloudflare | Turnstile en el acceso y la recuperación, con `@marsidev/react-turnstile` | IP y señales del navegador | En uso en local con la clave de prueba |
+| Playwright (Microsoft, código abierto) | Pruebas automáticas del navegador, en local y en la CI de GitHub | Nada: corre en la máquina o en GitHub con los datos ficticios del seed | En uso solo en desarrollo (E3) |
 | Proveedor de IA | Respuestas del agente | Solo el texto necesario, sin identificadores | **No activo** |
 
 - Todos operan fuera del Ecuador. La SPDP indicó en 2026 que un encargado en el extranjero **no** es una transferencia internacional, siempre que haya un encargo válido y no use los datos para fines propios. Es una opinión no vinculante. [Oficio 0300](https://www.spdp.gob.ec/docs/consultas-absueltas/2026-2/oficio-n-spdp-ird-2026-0300-o/)

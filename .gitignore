@@ -25,3 +25,8 @@ respaldos/
 *.dump.gpg
 *.pem
 npm-debug.log*
+
+# Pruebas del navegador (E3)
+/test-results/
+/playwright-report/
+/blob-report/

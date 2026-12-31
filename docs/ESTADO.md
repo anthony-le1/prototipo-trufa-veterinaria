@@ -182,6 +182,19 @@ Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia 
 - `test:humo` comprueba también que `/panel/auditoria` sin sesión manda al acceso.
 - Decisión D-38.
 
+### E3 · Pruebas automáticas del navegador (2026-12-31)
+
+- `@playwright/test` con `playwright.config.ts` y la carpeta `e2e/`: seis recorridos que corren en orden contra `next start`:
+  1. reserva en línea → aparece «Por confirmar» en la ficha;
+  2. tablero: recibir, avanzar hasta «Lista» (con su aviso) y entregar;
+  3. carnet: el enlace abre sin datos del dueño y, revocado, deja de abrir;
+  4. nota de consulta: la veterinaria la escribe y corrige; recepción no la ve;
+  5. emergencia en el simulador → franja roja en el panel;
+  6. gerencia activa el segundo factor (código TOTP calculado en la prueba) y revisa la auditoría.
+- `npm run test:e2e`. Necesita la base recién creada (`db reset` + `configurar:local`) y el build; la prueba 6 se salta si la gerencia ya tiene segundo factor.
+- CI: trabajo nuevo `navegador`; si falla, sube el informe y las trazas por 7 días.
+- `npm audit fix` cerró una alerta moderada de `minimatch` (dependencia de herramientas).
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
@@ -191,6 +204,5 @@ Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia 
 - Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-38.
 - Revisión de un abogado antes de usar datos reales (CUMPLIMIENTO.md y el aviso de privacidad, que sigue en borrador).
 - Activar WhatsApp: cuenta de Meta, plantillas aprobadas y secretos ([Despliegue](DESPLIEGUE.md#3-whatsapp-meta)).
-- Pendientes del prototipo: pruebas de punta a punta automáticas del navegador.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.

@@ -40,6 +40,7 @@ npm run test:bd                      # pruebas de permisos y RLS
 npm run test:respaldo                # restaurar un respaldo (recrea la base local)
 npm run test:humo                    # con la app en marcha: páginas y cabeceras
 npm run test:zap                     # OWASP ZAP base contra producción local
+npm run test:e2e                     # navegador (Playwright); base recién creada y build hecho
 npm run lint && npm run format:check && npm run build
 ```
 
