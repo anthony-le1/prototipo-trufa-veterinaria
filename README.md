@@ -478,6 +478,7 @@ El prototipo está en `docs/prototipo/` y queda como guía visual, igual que en 
 | S5 · Carnet y vacunas | Enlace seguro, peso y visitas | Un enlace revocado deja de abrir |
 | S6 · WhatsApp y recordatorios | Agente, vacunas y emergencias | Una emergencia llega a una persona |
 | S7 · Cierre | Pruebas completas, OWASP ZAP, accesibilidad, respaldo y manuales | Restaurar un respaldo funciona |
+| **Antes de producción** 🔒 | [Lista obligatoria de seguridad](docs/ANTES-DE-PRODUCCION.md) | Todas las casillas están marcadas, con fecha |
 
 **S0 empezó el 2026-12-24** por pedido de Anthony; el avance está en [Estado](docs/ESTADO.md). Anthony pidió seguir con las demás fases, y **S0 a S7 quedaron terminadas como prototipo el 2026-12-25**. Antes de vender se revisan las decisiones propuestas en [Decisiones](docs/DECISIONES.md). Hasta entonces solo se usan datos ficticios.
 

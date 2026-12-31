@@ -207,6 +207,10 @@ Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia 
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
+## Antes de producción 🔒
+
+- [ ] Completar la [lista obligatoria de seguridad](ANTES-DE-PRODUCCION.md), incluido activar Dependabot. Sin ella no se cargan datos reales.
+
 ## Siguiente ⏭️
 
 - Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-39.
