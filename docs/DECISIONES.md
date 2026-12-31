@@ -42,6 +42,7 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-36 | La nota de consulta la escribe solo la veterinaria; la corrige quien la escribió durante 24 horas y después queda cerrada (se agrega otra nota). La leen la veterinaria y la gerencia; recepción y peluquería no | Es historia clínica: lo escrito no se reescribe en silencio. La auditoría guarda qué campos cambiaron, nunca el texto | Propuesta 2026-12-30 |
 | D-37 | Una vacuna mal cargada no se borra: se anula con motivo (veterinaria o gerencia). La anulada sale del carnet y de los recordatorios, y su recordatorio pendiente se cancela | Reemplaza el «no se editan» de D-30: se corrige sin perder el historial | Propuesta 2026-12-30 |
 | D-38 | La pantalla de auditoría es solo para gerencia (con segundo factor), sin IP y con 50 registros por página. Las acciones del servicio de acceso (segundo factor, contraseña, bloqueo) se muestran con el nombre de la persona afectada | La IP es dato personal y no hace falta para revisar; la lectura ya estaba limitada por RLS desde S0 | Propuesta 2026-12-31 |
+| D-39 | El resumen de gerencia cuenta los «ingresos» como la suma del precio calculado de las citas atendidas, no como cobros | El prototipo no tiene caja; el texto de la tarjeta lo dice. Cuando exista venta o caja (módulo futuro), la cifra sale de ahí | Propuesta 2026-12-31 |
 
 ## Preguntas para el primer cliente
 

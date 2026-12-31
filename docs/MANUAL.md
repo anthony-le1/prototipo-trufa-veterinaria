@@ -84,6 +84,7 @@ Cada día a las 08:00 se envía un recordatorio por cada vacuna que vence en los
 - **Servicios:** precio base, duración, recargo por tamaño y por nudos, extras y qué se ve en la web. El cambio se ve en el sitio al instante y queda en la auditoría.
 - **Horario:** días, horas y feriados. La reserva en línea solo ofrece horarios dentro del horario.
 - **Usuarios:** invita por correo, cambia el rol o desactiva a quien deja el equipo, el mismo día.
+- **Resumen del inicio:** gerencia ve los últimos 7 días: citas atendidas (con canceladas y reservas por la web), ingresos según el precio de esas citas, avisos al dueño y vacunas por vencer en 30 días, más un gráfico de citas atendidas por día. **Ver como tabla** muestra los mismos números.
 - **Auditoría:** quién hizo qué y cuándo, filtrado por fechas, por tipo (precios, citas, accesos…) y por persona. En los precios y el horario muestra el valor anterior y el nuevo; en mascotas, dueños y notas solo qué campos cambiaron, nunca el contenido. Nada se puede editar ni borrar.
 
 ## Guion de demostración (10 minutos)

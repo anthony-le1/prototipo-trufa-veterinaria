@@ -207,3 +207,36 @@ select c.negocio_id, c.mascota_id, c.id, c.profesional_id, (lower(c.periodo) at 
 from citas c join servicios s on s.id = c.servicio_id and s.tipo = 'consulta'
 join mascotas m on m.id = c.mascota_id and m.nombre = 'Nala'
 where c.negocio_id = '11111111-1111-1111-1111-111111111111' and c.estado = 'atendida';
+
+-- E4: citas atendidas FICTICIAS de los últimos días, para que el resumen de gerencia tenga datos
+do $$
+declare
+  v_neg uuid := '11111111-1111-1111-1111-111111111111';
+  v_hoy date := (now() at time zone 'America/Guayaquil')::date;
+  v_pelu uuid := (select id from profesionales where negocio_id = v_neg and nombre = 'Peluquero Demo');
+  v_vet uuid := (select id from profesionales where negocio_id = v_neg and tipo = 'veterinario' limit 1);
+  c record;
+  v_cot record;
+begin
+  for c in
+    select * from (values
+      ('Copete', 'Baño', v_pelu, -1, time '09:00'), ('Bruno', 'Consulta', v_vet, -1, time '11:00'),
+      ('Pelusa', 'Baño y corte', v_pelu, -2, time '10:00'), ('Copete', 'Consulta', v_vet, -3, time '15:00'),
+      ('Bruno', 'Baño', v_pelu, -4, time '09:30'), ('Pelusa', 'Baño', v_pelu, -4, time '14:00'),
+      ('Nala', 'Baño', v_pelu, -5, time '10:30'), ('Bruno', 'Baño y corte', v_pelu, -6, time '09:00'),
+      ('Copete', 'Baño', v_pelu, -6, time '15:00'))
+      as t (mascota, servicio, profesional, dia, hora)
+  loop
+    select * into v_cot from cotizar_cita(v_neg,
+      (select id from servicios where negocio_id = v_neg and nombre = c.servicio),
+      (select tamano from mascotas where negocio_id = v_neg and nombre = c.mascota), false, '{}');
+    insert into citas (negocio_id, mascota_id, profesional_id, servicio_id, tamano, nudos, periodo,
+      precio_servicio, total, estado, origen)
+    select v_neg, m.id, c.profesional, s.id, m.tamano, false,
+      tstzrange(((v_hoy + c.dia) + c.hora) at time zone 'America/Guayaquil',
+                ((v_hoy + c.dia) + c.hora) at time zone 'America/Guayaquil' + make_interval(mins => v_cot.minutos)),
+      v_cot.precio_servicio, v_cot.total, 'atendida', 'panel'
+    from servicios s, mascotas m
+    where s.negocio_id = v_neg and s.nombre = c.servicio and m.negocio_id = v_neg and m.nombre = c.mascota;
+  end loop;
+end $$;

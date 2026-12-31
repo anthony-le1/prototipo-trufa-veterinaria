@@ -3,7 +3,7 @@
 > Léelo al iniciar y actualízalo al terminar cada tarea. Lo marcado como hecho **existe y funciona**.
 
 **Última actualización:** 2026-12-24
-**Fase actual:** las 8 fases del plan (S0 a S7) están terminadas como prototipo, el 2026-12-25. Lo que sigue depende de Anthony o del primer cliente (ver «Siguiente»).
+**Fase actual:** las 8 fases del plan (S0 a S7) están terminadas como prototipo, el 2026-12-25. Después, Anthony pidió cuatro mejoras (E1 a E4), terminadas el 2026-12-31. Lo que sigue depende de Anthony o del primer cliente (ver «Siguiente»).
 
 ## Hecho ✅
 
@@ -195,13 +195,21 @@ Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia 
 - CI: trabajo nuevo `navegador`; si falla, sube el informe y las trazas por 7 días.
 - `npm audit fix` cerró una alerta moderada de `minimatch` (dependencia de herramientas).
 
+### E4 · Resumen de gerencia (2026-12-31)
+
+- Inicio del panel (`/panel`), solo gerencia: cifras de los últimos 7 días y gráfico de citas atendidas por día (`src/components/panel/resumen-gerencia.tsx`). El gráfico tiene valores al pasar o enfocar, nombre accesible y tabla.
+- Seed: 9 citas atendidas ficticias en los últimos 6 días para que la demo tenga datos. `tablero.sql` ahora toma una cita de Copete sin atender.
+- La prueba 6 del navegador revisa también el resumen; con `CAPTURA=1` guarda la captura 24.
+- Decisión D-39.
+- `test:respaldo` vuelve a pasar con las 30 tablas (2026-12-31). Las pruebas de la base y del navegador suponen datos recién sembrados: después de `test:e2e`, corre `db reset` y `configurar:local` antes de `test:bd`.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-38.
+- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-39.
 - Revisión de un abogado antes de usar datos reales (CUMPLIMIENTO.md y el aviso de privacidad, que sigue en borrador).
 - Activar WhatsApp: cuenta de Meta, plantillas aprobadas y secretos ([Despliegue](DESPLIEGUE.md#3-whatsapp-meta)).
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).

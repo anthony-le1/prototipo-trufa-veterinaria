@@ -4,7 +4,7 @@ Sistema web para veterinarias con peluquería: **sitio público con reservas**, 
 
 **Versión:** sencilla del rubro veterinario, con su propio dinamismo · la premium es [Olmo](https://github.com/anthony-le1/prototipo-olmo-veterinaria)
 
-**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · S7 · Cierre · **Actualizado:** 2026-12-24
+**Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · S7 · Cierre · E1 a E4 · Consultas, auditoría, pruebas del navegador y resumen · **Actualizado:** 2026-12-31
 
 ![Portada de Trufa](docs/portada.jpg)
 
@@ -233,6 +233,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-25 | [Mensajes con emergencia](docs/pantallas/20-panel-mensajes-emergencia.jpg): franja roja en todo el panel; burbujas blancas del cliente, rubor del asistente y tinta del equipo. [Simulador](docs/pantallas/21-panel-probar-asistente.jpg) | S6 |
 | 2026-12-30 | [Notas de consulta](docs/pantallas/22-panel-notas-consulta.jpg) en tarjetas rubor dentro de la ficha; la vacuna anulada se ve tachada y en gris | E1 |
 | 2026-12-31 | [Auditoría](docs/pantallas/23-panel-auditoria.jpg): filtros en una tarjeta blanca y tabla blanca sobre arena; «Sistema o web» en gris | E2 |
+| 2026-12-31 | [Resumen de gerencia](docs/pantallas/24-panel-resumen-gerencia.jpg): cuatro cifras blancas y barras frambuesa finas, con el valor al pasar o enfocar y una tabla | E4 |
 
 ## Arquitectura
 

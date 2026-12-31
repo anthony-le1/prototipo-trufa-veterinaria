@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { codigoTotp, entrar } from "./ayuda";
 
-// S1 y E2: gerencia activa el segundo factor y revisa la auditoría.
+// S1, E2 y E4: gerencia activa el segundo factor, ve su resumen y revisa la auditoría.
 // Necesita la base recién creada: la cuenta de gerencia todavía no tiene segundo factor.
-test("gerencia activa el segundo factor y ve la auditoría", async ({ page }) => {
+test("gerencia activa el segundo factor, ve el resumen y la auditoría", async ({ page }) => {
   await entrar(page, "gerencia");
   await expect(page).toHaveURL(/\/panel\/verificacion/);
   const generar = page.getByRole("button", { name: "Generar código QR" });
@@ -18,6 +18,15 @@ test("gerencia activa el segundo factor y ve la auditoría", async ({ page }) =>
   await page.getByLabel("Código de 6 números").fill(codigoTotp(clave));
   await page.getByRole("button", { name: "Verificar" }).click();
   await expect(page).not.toHaveURL(/\/panel\/verificacion/);
+
+  // E4: el inicio de gerencia muestra las cifras de la semana
+  await page.goto("/panel");
+  await expect(page.getByRole("heading", { name: "Últimos 7 días" })).toBeVisible();
+  await expect(page.getByText("Citas atendidas por día")).toBeVisible();
+  if (process.env.CAPTURA) {
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await page.screenshot({ path: "docs/pantallas/24-panel-resumen-gerencia.jpg", quality: 80 });
+  }
 
   await page.getByRole("link", { name: "Auditoría" }).click();
   await expect(page.getByRole("heading", { name: "Auditoría", level: 1 })).toBeVisible();

@@ -57,7 +57,7 @@ pg_restore -d "$URL_NUEVA" --data-only --disable-triggers --no-owner --exit-on-e
 
 3. Vuelve a guardar los secretos de Vault y corre la prueba de humo.
 
-**Probado:** `npm run test:respaldo` hace todo esto en local. Respalda, recrea la base vacía solo con las migraciones y restaura. Después comprueba que cada una de las 29 tablas tenga las mismas filas, que esté la marca dejada en la auditoría y que pasen las pruebas de permisos. Repítelo una vez al mes con una copia real en un ambiente de prueba: un respaldo que no se ha restaurado no cuenta.
+**Probado:** `npm run test:respaldo` hace todo esto en local. Respalda, recrea la base vacía solo con las migraciones y restaura. Después comprueba que cada una de las 30 tablas tenga las mismas filas, que esté la marca dejada en la auditoría y que pasen las pruebas de permisos. Repítelo una vez al mes con una copia real en un ambiente de prueba: un respaldo que no se ha restaurado no cuenta.
 
 ## 6. Pruebas de cierre
 
