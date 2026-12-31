@@ -2,6 +2,8 @@
 
 Sistema web para veterinarias con peluquería: **sitio público con reservas**, **tablero del día**, **carnet digital de la mascota** y **agente de WhatsApp**.
 
+**Versión:** sencilla del rubro veterinario, con su propio dinamismo · la premium es [Olmo](https://github.com/anthony-le1/prototipo-olmo-veterinaria)
+
 **Estado:** S0 cerrada · S1 · Acceso cerrada (login, dos pasos, invitación y auditoría) · S2 · Sitio y servicios · S3 · Agenda y mascotas · S4 · Tablero del día · S5 · Carnet y vacunas · S6 · WhatsApp y recordatorios · S7 · Cierre · **Actualizado:** 2026-12-24
 
 ![Portada de Trufa](docs/portada.jpg)
