@@ -17,12 +17,14 @@ Todo lo que se ve en local son **datos ficticios**: los dueños se llaman «Demo
 |---|---|---|---|---|
 | Tablero del día | Recibe, mueve y entrega | Mueve sus visitas, no entrega | Mueve sus visitas, no entrega | Todo |
 | Agenda | Agenda, confirma y cancela | Ve solo sus citas | Ve la agenda; marca atendida o no asistió en las suyas | Todo |
-| Mascotas (ficha) | Crea y edita; ve al dueño | Edita la ficha; no ve al dueño | Edita; registra vacunas | Todo |
+| Mascotas (ficha) | Crea y edita; ve al dueño | Edita la ficha; no ve al dueño | Edita; registra y anula vacunas | Todo; anula vacunas |
+| Notas de consulta | No las ve | No las ve | Escribe y corrige las suyas (24 horas) | Las lee |
 | Peso | Registra | Registra | Registra | Registra |
 | Carnet para el dueño | Crea y revoca enlaces | No | Crea y revoca | Crea y revoca |
 | Mensajes (WhatsApp) | Atiende y responde | No | Atiende y responde | Todo |
 | Servicios, precios y horario | Ve | Ve | Ve | Edita |
 | Usuarios | No | No | No | Invita, cambia roles y desactiva |
+| Auditoría | No | No | No | La lee y filtra |
 
 ## Un día normal
 
@@ -82,6 +84,7 @@ Cada día a las 08:00 se envía un recordatorio por cada vacuna que vence en los
 - **Servicios:** precio base, duración, recargo por tamaño y por nudos, extras y qué se ve en la web. El cambio se ve en el sitio al instante y queda en la auditoría.
 - **Horario:** días, horas y feriados. La reserva en línea solo ofrece horarios dentro del horario.
 - **Usuarios:** invita por correo, cambia el rol o desactiva a quien deja el equipo, el mismo día.
+- **Auditoría:** quién hizo qué y cuándo, filtrado por fechas, por tipo (precios, citas, accesos…) y por persona. En los precios y el horario muestra el valor anterior y el nuevo; en mascotas, dueños y notas solo qué campos cambiaron, nunca el contenido. Nada se puede editar ni borrar.
 
 ## Guion de demostración (10 minutos)
 

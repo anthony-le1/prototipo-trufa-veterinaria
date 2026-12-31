@@ -27,7 +27,12 @@ export function Marco({
     ...(rol !== "peluquero" ? [{ href: "/panel/conversaciones", texto: "Mensajes" }] : []),
     { href: "/panel/servicios", texto: "Servicios" },
     { href: "/panel/horario", texto: "Horario" },
-    ...(rol === "gerencia" ? [{ href: "/panel/usuarios", texto: "Usuarios" }] : []),
+    ...(rol === "gerencia"
+      ? [
+          { href: "/panel/usuarios", texto: "Usuarios" },
+          { href: "/panel/auditoria", texto: "Auditoría" },
+        ]
+      : []),
   ];
 
   return (

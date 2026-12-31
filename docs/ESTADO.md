@@ -174,16 +174,23 @@ Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia 
 - Las pruebas `carnet.sql` y `consultas.sql` usan la fecha de Ecuador: con `current_date` (UTC) fallaban de noche.
 - Decisiones D-36 y D-37.
 
+### E2 · Pantalla de auditoría (2026-12-31)
+
+- `/panel/auditoria`, solo gerencia, en el menú. Filtros por fechas (últimos 7 días por defecto), tipo y persona; 50 por página.
+- `src/lib/auditoria.ts`: nombres legibles de acciones, tablas, campos y valores. Precios y horario con valor anterior y nuevo; el resto, solo los campos.
+- Sin migración: la política `auditoria_gerencia` existe desde S0. `auditoria.sql` ahora prueba que solo gerencia con segundo factor la lee.
+- `test:humo` comprueba también que `/panel/auditoria` sin sesión manda al acceso.
+- Decisión D-38.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-37.
+- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-38.
 - Revisión de un abogado antes de usar datos reales (CUMPLIMIENTO.md y el aviso de privacidad, que sigue en borrador).
 - Activar WhatsApp: cuenta de Meta, plantillas aprobadas y secretos ([Despliegue](DESPLIEGUE.md#3-whatsapp-meta)).
 - Pendientes del prototipo: pruebas de punta a punta automáticas del navegador.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
-- Una pantalla de auditoría para gerencia (la política de lectura ya existe).

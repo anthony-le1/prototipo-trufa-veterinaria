@@ -19,8 +19,10 @@ grep -q "Enlace no disponible" <<<"$carnet" && ok "carnet inventado no abre" || 
 grep -q 'name="robots" content="noindex, nofollow"' <<<"$carnet" && ok "carnet sin indexar" || mal "carnet indexable"
 
 # El panel sin sesión manda al acceso
-destino="$(curl -s -o /dev/null -w "%{redirect_url}" "$base/panel/agenda")"
-[[ "$destino" == */panel/acceso* ]] && ok "panel sin sesión redirige al acceso" || mal "panel abierto sin sesión"
+for ruta in /panel/agenda /panel/auditoria; do
+  destino="$(curl -s -o /dev/null -w "%{redirect_url}" "$base$ruta")"
+  [[ "$destino" == */panel/acceso* ]] && ok "$ruta sin sesión redirige al acceso" || mal "$ruta abierto sin sesión"
+done
 
 cabeceras="$(curl -sI "$base/")"
 for c in "content-security-policy" "strict-transport-security" "x-content-type-options: nosniff" \

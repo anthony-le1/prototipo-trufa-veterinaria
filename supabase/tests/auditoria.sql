@@ -7,6 +7,7 @@ declare
   v_neg uuid;
   v_id uuid;
   v_ip inet;
+  v_usuario uuid;
 begin
   select id into v_neg from negocios where slug = 'trufa-demo';
   insert into auditoria (negocio_id, accion, tabla, ip, creado_en)
@@ -52,6 +53,26 @@ begin
 
   assert exists (select 1 from cron.job where jobname = 'limpieza-diaria'),
     'Falta la tarea programada de limpieza';
+
+  -- E2: la pantalla de auditoría solo la lee gerencia, y con el segundo factor
+  perform set_config('request.jwt.claims', json_build_object('sub', '22222222-2222-2222-2222-222222222222',
+    'role', 'authenticated', 'aal', 'aal2')::text, true);
+  set local role authenticated;
+  assert (select count(*) from auditoria) > 0, 'La gerencia no lee la auditoría';
+  reset role;
+  perform set_config('request.jwt.claims', json_build_object('sub', '22222222-2222-2222-2222-222222222222',
+    'role', 'authenticated', 'aal', 'aal1')::text, true);
+  set local role authenticated;
+  assert (select count(*) from auditoria) = 0, 'La gerencia lee la auditoría sin segundo factor';
+  reset role;
+  foreach v_usuario in array array['33333333-3333-3333-3333-333333333333',
+    '44444444-4444-4444-4444-444444444444', '55555555-5555-5555-5555-555555555555']::uuid[] loop
+    perform set_config('request.jwt.claims',
+      json_build_object('sub', v_usuario, 'role', 'authenticated', 'aal', 'aal1')::text, true);
+    set local role authenticated;
+    assert (select count(*) from auditoria) = 0, 'Otro rol lee la auditoría';
+    reset role;
+  end loop;
 end;
 $$;
 

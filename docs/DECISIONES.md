@@ -41,6 +41,7 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-35 | No se envía `Cross-Origin-Embedder-Policy: require-corp`; ZAP lo marca como bajo y queda anotado | Rompería el iframe de Turnstile y las imágenes de otro origen; el aislamiento ya lo dan COOP, CORP y la CSP | Propuesta 2026-12-25 |
 | D-36 | La nota de consulta la escribe solo la veterinaria; la corrige quien la escribió durante 24 horas y después queda cerrada (se agrega otra nota). La leen la veterinaria y la gerencia; recepción y peluquería no | Es historia clínica: lo escrito no se reescribe en silencio. La auditoría guarda qué campos cambiaron, nunca el texto | Propuesta 2026-12-30 |
 | D-37 | Una vacuna mal cargada no se borra: se anula con motivo (veterinaria o gerencia). La anulada sale del carnet y de los recordatorios, y su recordatorio pendiente se cancela | Reemplaza el «no se editan» de D-30: se corrige sin perder el historial | Propuesta 2026-12-30 |
+| D-38 | La pantalla de auditoría es solo para gerencia (con segundo factor), sin IP y con 50 registros por página. Las acciones del servicio de acceso (segundo factor, contraseña, bloqueo) se muestran con el nombre de la persona afectada | La IP es dato personal y no hace falta para revisar; la lectura ya estaba limitada por RLS desde S0 | Propuesta 2026-12-31 |
 
 ## Preguntas para el primer cliente
 

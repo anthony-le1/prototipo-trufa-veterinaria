@@ -232,6 +232,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-25 | [Carnet público](docs/pantallas/19-carnet-publico.jpg) igual al prototipo (rosa, blanco, arena y rubor) y [ficha con vacunas y peso](docs/pantallas/18-panel-ficha-salud.jpg) | S5 |
 | 2026-12-25 | [Mensajes con emergencia](docs/pantallas/20-panel-mensajes-emergencia.jpg): franja roja en todo el panel; burbujas blancas del cliente, rubor del asistente y tinta del equipo. [Simulador](docs/pantallas/21-panel-probar-asistente.jpg) | S6 |
 | 2026-12-30 | [Notas de consulta](docs/pantallas/22-panel-notas-consulta.jpg) en tarjetas rubor dentro de la ficha; la vacuna anulada se ve tachada y en gris | E1 |
+| 2026-12-31 | [Auditoría](docs/pantallas/23-panel-auditoria.jpg): filtros en una tarjeta blanca y tabla blanca sobre arena; «Sistema o web» en gris | E2 |
 
 ## Arquitectura
 
