@@ -51,6 +51,7 @@ Base: artículos 34 y 47 de la [LOPDP](https://procuraduria.utpl.edu.ec/sitios/d
 | Correo en los intentos de acceso fallidos | Sí, con plazo | Bloquear la cuenta tras 3 intentos |
 | IP de quien entra o hace una acción | Sí, con plazo | Limitar abusos y auditoría |
 | Mascota: raza, peso, vacunas, notas de manejo | Sí | Atención. No es dato personal por sí solo, pero se protege igual porque está ligado al dueño |
+| Notas de consulta de la mascota: motivo, hallazgos, diagnóstico y tratamiento (`consultas`, E1) | Sí | Historia clínica de la mascota. Solo la leen la veterinaria y la gerencia. Es texto libre: no se escriben datos de salud del dueño |
 | Dirección | Solo si hay servicio a domicilio | No se pide para atender en el local |
 | Fotos de antes y después | Con permiso aparte | Publicarlas no es parte del servicio |
 | Datos de salud del dueño | No | Si los escribe en una nota, se borran |
@@ -104,6 +105,8 @@ Pueden pedir acceso, corrección, eliminación, oposición y una copia de sus da
 | Preferencia de recordatorios del dueño (`duenos.recordatorios`) | Mientras exista el dueño; el dueño la apaga escribiendo BAJA |
 | Celular de guardia del negocio (`negocios.celular_guardia`) | Mientras sea la guardia; es de una persona del equipo y se cambia al rotar el turno |
 | Avisos enviados (celular y nombre de pila del dueño, nombre de la mascota) | 90 días; tarea `limpieza-avisos` (S4) |
+| Notas de consulta (`consultas`) | Mientras exista la ficha de la mascota; propuesta de 5 años desde la última consulta, a confirmar con el abogado y el colegio veterinario |
+| Vacunas anuladas (motivo de anulación) | Igual que la vacuna: quedan como historial |
 | IP en la auditoría | 90 días |
 | IP para limitar abusos | 7 días |
 | Correo en los intentos de acceso fallidos | 1 día sin bloqueo vigente |

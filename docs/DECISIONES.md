@@ -39,6 +39,8 @@ Son **propuestas** hasta que Anthony las confirme. Al aprobar una, cambia su est
 | D-33 | Una emergencia se detecta por palabras clave: el asistente da el teléfono, deja de responder, asigna la conversación a la guardia (`perfil_guardia`) y le avisa a `celular_guardia`, una vez por hora | «Una emergencia llega a una persona»: nunca queda esperando al menú | Propuesta 2026-12-25 |
 | D-34 | El simulador del panel solo acepta números ficticios 593990000xxx | Sirve para presentar el agente sin cuenta de Meta y sin escribirle a nadie real | Propuesta 2026-12-25 |
 | D-35 | No se envía `Cross-Origin-Embedder-Policy: require-corp`; ZAP lo marca como bajo y queda anotado | Rompería el iframe de Turnstile y las imágenes de otro origen; el aislamiento ya lo dan COOP, CORP y la CSP | Propuesta 2026-12-25 |
+| D-36 | La nota de consulta la escribe solo la veterinaria; la corrige quien la escribió durante 24 horas y después queda cerrada (se agrega otra nota). La leen la veterinaria y la gerencia; recepción y peluquería no | Es historia clínica: lo escrito no se reescribe en silencio. La auditoría guarda qué campos cambiaron, nunca el texto | Propuesta 2026-12-30 |
+| D-37 | Una vacuna mal cargada no se borra: se anula con motivo (veterinaria o gerencia). La anulada sale del carnet y de los recordatorios, y su recordatorio pendiente se cancela | Reemplaza el «no se editan» de D-30: se corrige sin perder el historial | Propuesta 2026-12-30 |
 
 ## Preguntas para el primer cliente
 

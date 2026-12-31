@@ -45,6 +45,8 @@ Todo lo que se ve en local son **datos ficticios**: los dueños se llaman «Demo
 En **Mascotas**, abre la ficha:
 
 - **Vacunas y desparasitación:** la veterinaria registra la dosis, la fecha y la próxima dosis. El estado se calcula solo: *Al día*, *Por vencer* (menos de 30 días) o *Vencida*.
+- **Vacuna mal cargada:** pulsa **Anular** junto a la vacuna y escribe el motivo. No se borra: queda tachada en la ficha y deja de salir en el carnet y en los recordatorios. Si hacía falta, registra la correcta.
+- **Notas de consulta** (solo veterinaria y gerencia las ven): la veterinaria abre **Nueva nota de consulta**, elige la cita si la hay y escribe el motivo, los hallazgos, el diagnóstico y el tratamiento. Al guardarla, la cita queda atendida. Puede **corregir** su nota durante 24 horas; después queda cerrada y, si hace falta, se agrega otra nota.
 - **Peso:** cualquiera del equipo lo registra; el gráfico muestra los últimos 12.
 - **Carnet para el dueño:** pulsa **Crear enlace**, copia el enlace y envíalo al dueño. **Solo se muestra una vez.** El carnet enseña vacunas, peso y visitas, nunca el celular ni el nombre del dueño. Si el enlace se comparte por error, pulsa **Revocar enlace**: deja de abrir en ese momento. Crear uno nuevo también anula el anterior.
 

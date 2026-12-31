@@ -201,6 +201,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"consultas": {
+                  Row: {
+                    "cita_id": string | null,"creado_en": string,"creado_por": string | null,"diagnostico": string | null,"editado_en": string | null,"fecha": string,"hallazgos": string | null,"id": string,"mascota_id": string,"motivo": string,"negocio_id": string,"tratamiento": string | null,"veterinario_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cita_id"?: string | null,"creado_en"?: string,"creado_por"?: string | null,"diagnostico"?: string | null,"editado_en"?: string | null,"fecha": string,"hallazgos"?: string | null,"id"?: string,"mascota_id": string,"motivo": string,"negocio_id": string,"tratamiento"?: string | null,"veterinario_id": string
+                  }
+                  Update: {
+                    "cita_id"?: string | null,"creado_en"?: string,"creado_por"?: string | null,"diagnostico"?: string | null,"editado_en"?: string | null,"fecha"?: string,"hallazgos"?: string | null,"id"?: string,"mascota_id"?: string,"motivo"?: string,"negocio_id"?: string,"tratamiento"?: string | null,"veterinario_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consultas_creado_por_fkey"
+      columns: ["creado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultas_mascota_id_negocio_id_fkey"
+      columns: ["mascota_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "mascotas"
+      referencedColumns: ["id","negocio_id"]
+    },{
+      foreignKeyName: "consultas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultas_negocio_id_fkey"
+      columns: ["negocio_id"]
+isOneToOne: false
+      referencedRelation: "web_negocios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "consultas_veterinario_id_negocio_id_fkey"
+      columns: ["veterinario_id","negocio_id"]
+isOneToOne: false
+      referencedRelation: "profesionales"
+      referencedColumns: ["id","negocio_id"]
+    }
+                  ]
                 },"conversaciones": {
                   Row: {
                     "actualizado_en": string,"asignada_a": string | null,"celular": string,"creado_en": string,"dueno_id": string | null,"emergencia_en": string | null,"estado": string,"id": string,"negocio_id": string,"ultimo_entrante_en": string | null
@@ -701,17 +745,23 @@ isOneToOne: false
                   ]
                 },"vacunas": {
                   Row: {
-                    "aplicada_en": string,"creado_en": string,"creado_por": string | null,"id": string,"lote": string | null,"mascota_id": string,"negocio_id": string,"nombre": string,"proxima_en": string | null,"tipo": string,"veterinario_id": string | null
+                    "anulada_en": string | null,"anulada_por": string | null,"aplicada_en": string,"creado_en": string,"creado_por": string | null,"id": string,"lote": string | null,"mascota_id": string,"motivo_anulacion": string | null,"negocio_id": string,"nombre": string,"proxima_en": string | null,"tipo": string,"veterinario_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "aplicada_en": string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id": string,"negocio_id": string,"nombre": string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
+                    "anulada_en"?: string | null,"anulada_por"?: string | null,"aplicada_en": string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id": string,"motivo_anulacion"?: string | null,"negocio_id": string,"nombre": string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
                   }
                   Update: {
-                    "aplicada_en"?: string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id"?: string,"negocio_id"?: string,"nombre"?: string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
+                    "anulada_en"?: string | null,"anulada_por"?: string | null,"aplicada_en"?: string,"creado_en"?: string,"creado_por"?: string | null,"id"?: string,"lote"?: string | null,"mascota_id"?: string,"motivo_anulacion"?: string | null,"negocio_id"?: string,"nombre"?: string,"proxima_en"?: string | null,"tipo"?: string,"veterinario_id"?: string | null
                   }
                   Relationships: [
                     {
+      foreignKeyName: "vacunas_anulada_por_fkey"
+      columns: ["anulada_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "vacunas_creado_por_fkey"
       columns: ["creado_por"]
 isOneToOne: false
@@ -865,7 +915,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "atender_mensaje":
+            "anular_vacuna":
+{ Args: { "p_motivo": string,"p_vacuna": string }; Returns: undefined
+                           },
+"atender_mensaje":
 { Args: { "p_celular": string,"p_negocio": string,"p_texto": string,"p_wa_id": string }; Returns: Json
                            },
 "auditar_acceso":
@@ -912,6 +965,9 @@ isOneToOne: false
                            },
 "cuota_usada":
 { Args: { "p_clave": string,"p_ventana_segundos": number }; Returns: number
+                           },
+"editar_consulta":
+{ Args: { "p_consulta": string,"p_diagnostico": string,"p_hallazgos": string,"p_motivo": string,"p_tratamiento": string }; Returns: undefined
                            },
 "encolar_saliente":
 { Args: { "p_autor": string,"p_conv": Omit<Database["public"]['Tables']["conversaciones"]['Row'], Database["public"]['Tables']["conversaciones"]['ComputedFields']>,"p_perfil": string,"p_texto": string }; Returns: string
@@ -999,6 +1055,9 @@ isOneToOne: false
 "registrar_auditoria":
 { Args: { "p_accion": string,"p_detalle"?: Json,"p_registro_id": string,"p_tabla": string }; Returns: undefined
                            },
+"registrar_consulta":
+{ Args: { "p_cita"?: string,"p_diagnostico"?: string,"p_fecha": string,"p_hallazgos"?: string,"p_mascota": string,"p_motivo": string,"p_tratamiento"?: string }; Returns: string
+                           },
 "registrar_intento_login_fallido":
 { Args: { "p_correo": string,"p_secreto": string }; Returns: string
                            },
@@ -1021,6 +1080,9 @@ isOneToOne: false
                            },
 "revocar_enlaces_carnet":
 { Args: { "p_mascota": string }; Returns: number
+                           },
+"telefono_legible":
+{ Args: { "p": string }; Returns: string
                            },
 "texto_normalizado":
 { Args: { "p": string }; Returns: string

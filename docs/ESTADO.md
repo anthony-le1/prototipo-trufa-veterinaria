@@ -161,16 +161,29 @@ También se entró al panel con las cuentas restauradas.
   - [Manual de uso](MANUAL.md): roles, un día normal, emergencias y un guion de demostración de 10 minutos.
   - [Despliegue](DESPLIEGUE.md): nube, WhatsApp, respaldo y restauración.
 
+### E1 · Notas de consulta y vacunas anuladas (2026-12-30)
+
+Mejora pedida por Anthony después de S7. Criterio cumplido: una nota no cambia después de 24 horas y una vacuna anulada deja de contar. Lo prueban `supabase/tests/consultas.sql` y el navegador.
+
+- Migración `20261230000000_e1_consultas_y_vacunas_anuladas.sql`:
+  - Tabla `consultas` con RLS: la leen veterinaria y gerencia. `registrar_consulta` (solo veterinaria; si viene de su cita de consulta, la deja atendida; una nota por cita) y `editar_consulta` (quien la escribió, 24 horas).
+  - `vacunas.anulada_en`, `anulada_por` y `motivo_anulacion`; `anular_vacuna` (veterinaria y gerencia) cancela su recordatorio pendiente.
+  - `ver_carnet` y `programar_recordatorios` ignoran las vacunas anuladas.
+- Ficha de la mascota: sección «Notas de consulta», «Corregir nota» y «Anular» junto a cada vacuna (`mascotas/[id]/consultas.tsx`).
+- Seed: nota de ejemplo de la consulta pasada de Nala.
+- Las pruebas `carnet.sql` y `consultas.sql` usan la fecha de Ecuador: con `current_date` (UTC) fallaban de noche.
+- Decisiones D-36 y D-37.
+
 ## En curso 🔄
 
 - Nada. Es un prototipo para presentar o vender: se prioriza avance funcional sobre perfección.
 
 ## Siguiente ⏭️
 
-- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-35.
+- Decidir el alcance comercial (web, web con agente o sistema con panel) y revisar las decisiones propuestas D-17 a D-37.
 - Revisión de un abogado antes de usar datos reales (CUMPLIMIENTO.md y el aviso de privacidad, que sigue en borrador).
 - Activar WhatsApp: cuenta de Meta, plantillas aprobadas y secretos ([Despliegue](DESPLIEGUE.md#3-whatsapp-meta)).
-- Pendientes del prototipo: notas clínicas de consulta, corregir una vacuna mal cargada y pruebas de punta a punta automáticas del navegador.
+- Pendientes del prototipo: pruebas de punta a punta automáticas del navegador.
 - Reemplazar los datos de ejemplo de S2 por los reales del primer cliente (D-20).
 - Pendiente para la nube: configurar Turnstile real, SMTP (Resend) y el secreto del servidor en Vault y Vercel.
 - Una pantalla de auditoría para gerencia (la política de lectura ya existe).

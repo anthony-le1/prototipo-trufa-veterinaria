@@ -14,6 +14,14 @@ const MENSAJES: Record<string, string> = {
   mascota_no_encontrada: "No encontramos esa mascota.",
   fecha_futura: "La fecha no puede ser futura.",
   plazo_invalido: "El plazo debe ser de 1 a 730 días.",
+  cita_no_encontrada: "Esa cita no es una consulta tuya de esta mascota.",
+  cita_cerrada: "Esa cita fue cancelada o no asistió.",
+  cita_con_nota: "Esa cita ya tiene su nota.",
+  consulta_no_encontrada: "No encontramos esa nota.",
+  consulta_cerrada: "Pasaron más de 24 horas: la nota quedó cerrada. Agrega una nota nueva.",
+  falta_motivo: "Escribe el motivo.",
+  vacuna_no_encontrada: "No encontramos esa vacuna.",
+  vacuna_anulada: "Esa vacuna ya estaba anulada.",
 };
 const mensaje = (e: { code?: string; message?: string }) =>
   (e.message && MENSAJES[e.message]) ??
@@ -108,4 +116,79 @@ export async function revocarEnlacesCarnet(_: EstadoSalud, fd: FormData): Promis
     ok: data ? "Enlace revocado: ya no abre." : "No había enlaces activos.",
     en: Date.now(),
   };
+}
+
+// Notas de consulta (E1): solo la veterinaria las escribe; la base lo vuelve a comprobar
+const textoOpcional = (max: number) => z.string().trim().max(max, "El texto es muy largo.");
+const camposNota = {
+  motivo: z.string().trim().min(3, "Escribe el motivo de la consulta.").max(200),
+  hallazgos: textoOpcional(2000),
+  diagnostico: textoOpcional(500),
+  tratamiento: textoOpcional(2000),
+};
+
+const esquemaConsulta = z.object({
+  mascota: z.guid(),
+  fecha,
+  cita: z.union([z.guid(), z.literal("")]),
+  ...camposNota,
+});
+
+export async function registrarConsulta(_: EstadoSalud, fd: FormData): Promise<EstadoSalud> {
+  await requerirPerfil();
+  const v = esquemaConsulta.safeParse(Object.fromEntries(fd));
+  if (!v.success) return { error: v.error.issues[0]?.message };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("registrar_consulta", {
+    p_mascota: v.data.mascota,
+    p_fecha: v.data.fecha,
+    p_motivo: v.data.motivo,
+    p_hallazgos: v.data.hallazgos,
+    p_diagnostico: v.data.diagnostico,
+    p_tratamiento: v.data.tratamiento,
+    p_cita: v.data.cita || undefined,
+  });
+  if (error) return { error: mensaje(error) };
+  revalidatePath(`/panel/mascotas/${v.data.mascota}`);
+  return { ok: "Nota de consulta guardada.", en: Date.now() };
+}
+
+const esquemaEditar = z.object({ mascota: z.guid(), consulta: z.guid(), ...camposNota });
+
+export async function editarConsulta(_: EstadoSalud, fd: FormData): Promise<EstadoSalud> {
+  await requerirPerfil();
+  const v = esquemaEditar.safeParse(Object.fromEntries(fd));
+  if (!v.success) return { error: v.error.issues[0]?.message };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("editar_consulta", {
+    p_consulta: v.data.consulta,
+    p_motivo: v.data.motivo,
+    p_hallazgos: v.data.hallazgos,
+    p_diagnostico: v.data.diagnostico,
+    p_tratamiento: v.data.tratamiento,
+  });
+  if (error) return { error: mensaje(error) };
+  revalidatePath(`/panel/mascotas/${v.data.mascota}`);
+  return { ok: "Nota corregida." };
+}
+
+const esquemaAnular = z.object({
+  mascota: z.guid(),
+  vacuna: z.guid(),
+  motivo: z.string().trim().min(3, "Escribe por qué se anula.").max(200),
+});
+
+// Una vacuna mal cargada no se borra: queda anulada con su motivo
+export async function anularVacuna(_: EstadoSalud, fd: FormData): Promise<EstadoSalud> {
+  await requerirPerfil();
+  const v = esquemaAnular.safeParse(Object.fromEntries(fd));
+  if (!v.success) return { error: v.error.issues[0]?.message };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("anular_vacuna", {
+    p_vacuna: v.data.vacuna,
+    p_motivo: v.data.motivo,
+  });
+  if (error) return { error: mensaje(error) };
+  revalidatePath(`/panel/mascotas/${v.data.mascota}`);
+  return { ok: "Vacuna anulada." };
 }

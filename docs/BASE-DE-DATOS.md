@@ -42,9 +42,9 @@ Diseño para PostgreSQL en Supabase. Lo que ya existe está en `supabase/migrati
 | **visitas** | cita_id, etapa (`recibida` / `bano` / `secado` / `corte` / `lista` / `entregada`), entregada_a |
 | **visita_eventos** | visita_id, etapa, creado_por, creado_en — **solo insert** |
 | **visita_fotos** | visita_id, momento (`antes` / `despues`), url, permiso_publicar |
-| **vacunas** | mascota_id, nombre, aplicada_en, proxima_en, lote, veterinario_id |
+| **vacunas** | mascota_id, nombre, aplicada_en, proxima_en, lote, veterinario_id, anulada_en, motivo_anulacion |
 | **pesos** | mascota_id, kg, registrado_en |
-| **consultas** | cita_id, motivo, hallazgos, tratamiento, veterinario_id |
+| **consultas** | mascota_id, cita_id (opcional, única), fecha, motivo, hallazgos, diagnostico, tratamiento, veterinario_id, editado_en |
 | **enlaces_carnet** | mascota_id, token_hash, vence_en, revocado |
 
 ## Relaciones

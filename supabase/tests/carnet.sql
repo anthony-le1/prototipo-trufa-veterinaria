@@ -12,6 +12,7 @@ declare
   v_nala uuid := (select id from mascotas where negocio_id = v_neg and nombre = 'Nala');
   v_token text;
   v_token2 text;
+  v_hoy date := (now() at time zone 'America/Guayaquil')::date;
   v_carnet jsonb;
   v_filas bigint;
   v_neg_b uuid := gen_random_uuid();
@@ -100,14 +101,14 @@ begin
   perform set_config('request.jwt.claims',
     json_build_object('sub', v_vet, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   set local role authenticated;
-  perform registrar_vacuna(v_nala, 'vacuna', 'Leptospirosis', current_date - 1, current_date + 364, 'LP-1');
+  perform registrar_vacuna(v_nala, 'vacuna', 'Leptospirosis', v_hoy - 1, v_hoy + 364, 'LP-1');
   begin
-    perform registrar_vacuna(v_nala, 'vacuna', 'Futura', current_date + 5, null, null);
+    perform registrar_vacuna(v_nala, 'vacuna', 'Futura', v_hoy + 5, null, null);
     assert false, 'Registró una vacuna con fecha futura';
   exception when sqlstate '22023' then null;
   end;
   begin
-    perform registrar_vacuna(v_nala, 'vacuna', 'Al revés', current_date - 1, current_date - 3, null);
+    perform registrar_vacuna(v_nala, 'vacuna', 'Al revés', v_hoy - 1, v_hoy - 3, null);
     assert false, 'La próxima dosis quedó antes de la aplicada';
   exception when check_violation then null;
   end;
@@ -119,7 +120,7 @@ begin
     json_build_object('sub', v_pel, 'role', 'authenticated', 'aal', 'aal1')::text, true);
   set local role authenticated;
   begin
-    perform registrar_vacuna(v_nala, 'vacuna', 'Peluquero', current_date, null, null);
+    perform registrar_vacuna(v_nala, 'vacuna', 'Peluquero', v_hoy, null, null);
     assert false, 'El peluquero registró una vacuna';
   exception when insufficient_privilege then null;
   end;
@@ -128,9 +129,9 @@ begin
     assert false, 'El peluquero creó un enlace del carnet';
   exception when insufficient_privilege then null;
   end;
-  perform registrar_peso(v_nala, 6.5, current_date);
+  perform registrar_peso(v_nala, 6.5, v_hoy);
   begin
-    perform registrar_peso(v_nala, 0, current_date);
+    perform registrar_peso(v_nala, 0, v_hoy);
     assert false, 'Registró un peso de 0 kg';
   exception when check_violation then null;
   end;

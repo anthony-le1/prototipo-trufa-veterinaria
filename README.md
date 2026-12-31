@@ -231,6 +231,7 @@ Cada cambio se anota aquí, con su captura actualizada en `docs/pantallas/`.
 | 2026-12-25 | [Tablero del día](docs/pantallas/17-panel-tablero.jpg): franja crema «por llegar», seis columnas en arena y la de «lista» en rubor | S4 |
 | 2026-12-25 | [Carnet público](docs/pantallas/19-carnet-publico.jpg) igual al prototipo (rosa, blanco, arena y rubor) y [ficha con vacunas y peso](docs/pantallas/18-panel-ficha-salud.jpg) | S5 |
 | 2026-12-25 | [Mensajes con emergencia](docs/pantallas/20-panel-mensajes-emergencia.jpg): franja roja en todo el panel; burbujas blancas del cliente, rubor del asistente y tinta del equipo. [Simulador](docs/pantallas/21-panel-probar-asistente.jpg) | S6 |
+| 2026-12-30 | [Notas de consulta](docs/pantallas/22-panel-notas-consulta.jpg) en tarjetas rubor dentro de la ficha; la vacuna anulada se ve tachada y en gris | E1 |
 
 ## Arquitectura
 

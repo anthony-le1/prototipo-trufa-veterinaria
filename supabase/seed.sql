@@ -194,3 +194,16 @@ select atender_mensaje('11111111-1111-1111-1111-111111111111', '593990000102', '
 select atender_mensaje('11111111-1111-1111-1111-111111111111', '593990000102', '1', 'seed:2');
 -- Los avisos de ejemplo quedan como simulados para no enviarse al levantar la demo
 update avisos set estado = 'simulado', enviado_en = now() where tipo = 'respuesta';
+
+-- E1: nota de consulta FICTICIA de la consulta pasada de Nala
+insert into consultas (negocio_id, mascota_id, cita_id, veterinario_id, fecha, motivo, hallazgos, diagnostico,
+  tratamiento, creado_en)
+select c.negocio_id, c.mascota_id, c.id, c.profesional_id, (lower(c.periodo) at time zone 'America/Guayaquil')::date,
+  'Control anual y picazón en las orejas',
+  'Buen estado general. Temperatura 38,5 °C. Cerumen oscuro en el oído izquierdo, sin dolor.',
+  'Otitis externa leve',
+  'Limpieza de oídos cada 3 días por 2 semanas. Control en 15 días si sigue rascándose.',
+  lower(c.periodo)
+from citas c join servicios s on s.id = c.servicio_id and s.tipo = 'consulta'
+join mascotas m on m.id = c.mascota_id and m.nombre = 'Nala'
+where c.negocio_id = '11111111-1111-1111-1111-111111111111' and c.estado = 'atendida';

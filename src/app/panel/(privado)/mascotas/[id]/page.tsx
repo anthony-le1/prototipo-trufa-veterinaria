@@ -17,6 +17,7 @@ import { formatearDinero } from "@/lib/precios";
 import { createClient } from "@/lib/supabase/server";
 import { enlaceWhatsApp } from "@/lib/web/whatsapp";
 import { FormularioFicha } from "./formulario-ficha";
+import { AnularVacuna, EditarConsulta, FormularioConsulta } from "./consultas";
 import { EnlaceCarnet, FormularioPeso, FormularioVacuna } from "./salud";
 
 export const metadata: Metadata = { title: "Ficha de la mascota" };
@@ -27,45 +28,86 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
 
-  const [{ data: m }, { data: citas }, { data: vacunas }, { data: pesos }, { data: enlaces }] =
-    await Promise.all([
-      supabase
-        .from("mascotas")
-        .select(
-          "id, nombre, especie, raza, tamano, nacimiento, alergias, notas_manejo, duenos (nombre, celular, correo)",
-        )
-        .eq("id", id)
-        .maybeSingle(),
-      supabase
-        .from("citas")
-        .select("id, periodo, estado, total, servicios (nombre), profesionales (nombre)")
-        .eq("mascota_id", id)
-        .order("periodo", { ascending: false })
-        .limit(30),
-      supabase
-        .from("vacunas")
-        .select("id, tipo, nombre, aplicada_en, proxima_en, lote, profesionales (nombre)")
-        .eq("mascota_id", id)
-        .order("aplicada_en", { ascending: false }),
-      supabase
-        .from("pesos")
-        .select("kg, registrado_en")
-        .eq("mascota_id", id)
-        .order("registrado_en", { ascending: false })
-        .limit(12),
-      // RLS: solo recepción, gerencia y veterinaria ven los enlaces
-      supabase
-        .from("enlaces_carnet")
-        .select("vence_en, usos, ultimo_uso_en")
-        .eq("mascota_id", id)
-        .is("revocado_en", null)
-        .gt("vence_en", new Date().toISOString())
-        .limit(1),
-    ]);
+  const [
+    { data: m },
+    { data: citas },
+    { data: vacunas },
+    { data: pesos },
+    { data: enlaces },
+    { data: consultas },
+    { data: yo },
+  ] = await Promise.all([
+    supabase
+      .from("mascotas")
+      .select(
+        "id, nombre, especie, raza, tamano, nacimiento, alergias, notas_manejo, duenos (nombre, celular, correo)",
+      )
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("citas")
+      .select(
+        "id, periodo, estado, total, profesional_id, servicios (nombre, tipo), profesionales (nombre)",
+      )
+      .eq("mascota_id", id)
+      .order("periodo", { ascending: false })
+      .limit(30),
+    supabase
+      .from("vacunas")
+      .select(
+        "id, tipo, nombre, aplicada_en, proxima_en, lote, anulada_en, motivo_anulacion, profesionales (nombre)",
+      )
+      .eq("mascota_id", id)
+      .order("aplicada_en", { ascending: false }),
+    supabase
+      .from("pesos")
+      .select("kg, registrado_en")
+      .eq("mascota_id", id)
+      .order("registrado_en", { ascending: false })
+      .limit(12),
+    // RLS: solo recepción, gerencia y veterinaria ven los enlaces
+    supabase
+      .from("enlaces_carnet")
+      .select("vence_en, usos, ultimo_uso_en")
+      .eq("mascota_id", id)
+      .is("revocado_en", null)
+      .gt("vence_en", new Date().toISOString())
+      .limit(1),
+    // RLS: solo la veterinaria y la gerencia leen las notas de consulta
+    supabase
+      .from("consultas")
+      .select(
+        "id, cita_id, fecha, motivo, hallazgos, diagnostico, tratamiento, creado_por, creado_en, editado_en, profesionales (nombre)",
+      )
+      .eq("mascota_id", id)
+      .order("fecha", { ascending: false })
+      .order("creado_en", { ascending: false }),
+    supabase.from("profesionales").select("id").eq("perfil_id", perfil.id).maybeSingle(),
+  ]);
   if (!m) notFound();
   const gestiona = perfil.rol === "recepcion" || perfil.rol === "gerencia";
   const vacuna = perfil.rol === "veterinario" || perfil.rol === "gerencia";
   const comparte = gestiona || perfil.rol === "veterinario";
+  const veClinica = perfil.rol === "veterinario" || perfil.rol === "gerencia";
+  const escribeNotas = perfil.rol === "veterinario" && Boolean(yo);
+  // La base vuelve a comprobar el plazo de 24 horas al guardar
+  const haceUnDia = new Date(new Date().getTime() - 86_400_000).toISOString();
+  const conNota = new Set((consultas ?? []).map((c) => c.cita_id));
+  // Consultas suyas de hasta hoy que aún no tienen nota
+  const citasSinNota = (citas ?? [])
+    .map((c) => ({ ...c, inicio: String(c.periodo).slice(1).split(",")[0].replaceAll('"', "") }))
+    .filter(
+      (c) =>
+        c.servicios?.tipo === "consulta" &&
+        c.profesional_id === yo?.id &&
+        !["cancelada", "no_asistio"].includes(c.estado) &&
+        !conNota.has(c.id) &&
+        fechaLocal(c.inicio) <= hoy,
+    )
+    .map((c) => ({
+      id: c.id,
+      etiqueta: `${fechaCorta(fechaLocal(c.inicio))}, ${horaLocal(c.inicio)} · ${c.servicios?.nombre}`,
+    }));
   const hoy = hoyEnEcuador();
   const enlace = enlaces?.[0];
   const serie = [...(pesos ?? [])]
@@ -135,10 +177,21 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
           <ul className="grid">
             {(vacunas ?? []).map((v) => {
               const estado = estadoVacuna(v.proxima_en, hoy);
+              if (v.anulada_en)
+                return (
+                  <li key={v.id} className="border-b py-2 text-muted-foreground last:border-0">
+                    <p>
+                      <span className="font-semibold line-through">{v.nombre}</span> · Anulada
+                    </p>
+                    <p className="text-xs">
+                      {fechaCorta(v.aplicada_en)} · {v.motivo_anulacion}
+                    </p>
+                  </li>
+                );
               return (
                 <li
                   key={v.id}
-                  className="flex items-center justify-between gap-3 border-b py-2 last:border-0"
+                  className="flex flex-wrap items-center justify-between gap-x-3 border-b py-2 last:border-0"
                 >
                   <div>
                     <p className="font-semibold">{v.nombre}</p>
@@ -149,9 +202,12 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
                       {v.profesionales && ` · ${v.profesionales.nombre}`}
                     </p>
                   </div>
-                  <span className={`text-sm font-semibold ${CLASE_ESTADO_VACUNA[estado]}`}>
-                    {NOMBRE_ESTADO_VACUNA[estado]}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className={`text-sm font-semibold ${CLASE_ESTADO_VACUNA[estado]}`}>
+                      {NOMBRE_ESTADO_VACUNA[estado]}
+                    </span>
+                    {vacuna && <AnularVacuna mascota={m.id} vacuna={v.id} />}
+                  </div>
                 </li>
               );
             })}
@@ -201,6 +257,59 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
           )}
         </div>
       </div>
+
+      {veClinica && (
+        <section aria-labelledby="titulo-consultas" className="grid gap-3 rounded-lg bg-card p-6">
+          <h2 id="titulo-consultas" className="font-titulos text-xl font-medium">
+            Notas de consulta
+          </h2>
+          {(consultas ?? []).length === 0 && (
+            <p className="text-sm text-muted-foreground">Sin notas de consulta.</p>
+          )}
+          <ul className="grid gap-3">
+            {(consultas ?? []).map((c) => (
+              <li key={c.id} className="grid gap-2 rounded-lg bg-secondary p-4">
+                <p className="text-xs text-muted-foreground">
+                  {fechaCorta(c.fecha)}
+                  {c.profesionales && ` · ${c.profesionales.nombre}`}
+                  {c.editado_en && " · corregida"}
+                </p>
+                <p className="font-semibold">{c.motivo}</p>
+                <dl className="grid gap-1 text-sm">
+                  {(
+                    [
+                      ["Hallazgos", c.hallazgos],
+                      ["Diagnóstico", c.diagnostico],
+                      ["Tratamiento", c.tratamiento],
+                    ] as const
+                  ).map(
+                    ([titulo, texto]) =>
+                      texto && (
+                        <div key={titulo}>
+                          <dt className="inline font-semibold">{titulo}: </dt>
+                          <dd className="inline whitespace-pre-line">{texto}</dd>
+                        </div>
+                      ),
+                  )}
+                </dl>
+                {escribeNotas && c.creado_por === perfil.id && c.creado_en > haceUnDia && (
+                  <EditarConsulta mascota={m.id} nota={c} />
+                )}
+              </li>
+            ))}
+          </ul>
+          {escribeNotas && (
+            <details className="rounded-lg bg-muted p-4" open={citasSinNota.length > 0}>
+              <summary className="min-h-11 cursor-pointer content-center font-semibold">
+                Nueva nota de consulta
+              </summary>
+              <div className="pt-3">
+                <FormularioConsulta mascota={m.id} hoy={hoy} citas={citasSinNota} />
+              </div>
+            </details>
+          )}
+        </section>
+      )}
 
       <section aria-labelledby="titulo-historial" className="grid gap-2 rounded-lg bg-muted p-6">
         <h2 id="titulo-historial" className="font-titulos text-xl font-medium">
